@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[left=0.75in,right=0.75in,top=0.6in,bottom=0.6in]{geometry}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+
+\newcommand{\cvname}[1]{\begin{center}{\fontsize{22}{26}\selectfont\bfseries\MakeUppercase{#1}}\end{center}\vspace{-6pt}}
+\newcommand{\cvcontact}[1]{\begin{center}#1\end{center}\vspace{2pt}}
+
+\newenvironment{cvsection}[1]{%
+  \medskip\textbf{\MakeUppercase{#1}}\par\vspace{2pt}\hrule\vspace{6pt}%
+  \begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}\item[]}%
+  {\end{list}\vspace{2pt}}
+
+\newcommand{\entry}[4]{%
+  \textbf{#1} \hfill {\itshape #2}\\
+  #3 \hfill {\itshape #4}\\[-2pt]}
+
+\newcommand{\gap}{\vspace{8pt}}
+
+\begin{document}
+
+\cvname{Simon Labarthe}
+\cvcontact{(+41)762303270 $\diamond$ \texttt{\href{mailto:simon.labarthe@outlook.com}{simon.labarthe@outlook.com}}}
+
+\begin{cvsection}{Presentation}
+I intend to conduct a new master's thesis on the implications of ideologies and inequalities in the
+construction and legitimation of political violence. My aim is to continue this project at PhD level,
+joining a research group on armed conflict and establishing links with UNIDIR and CEDAW to take in
+depth action on peacebuilding.
+\end{cvsection}
+
+\begin{cvsection}{Faculty Positions}
+\entry{ETH Zurich (ICR) \& Swiss National Found}{October 2026 - December 2026}{Research Assistant}{}
+Ethnic Power Relations (EPR) Dataset Family 2021\\
+Data collection, Coding, Data processing\\
+Prof. L. Cederman
+\gap
+
+\entry{University of Geneva \& Swiss National Found}{June 2024 - July 2025}{Research Assistant}{}
+External Differentiated Integration in the European Administrative Space\\
+Data collection, Coding, Data processing\\
+Prof. S. Lavenex, Dr. E. Guaschino
+\end{cvsection}
+
+\begin{cvsection}{Other Positions}
+\entry{UNO: Office of the High Commissioner for Human Rights}{June 2025 - September 2025}{Human Rights Internship}{}
+Preparation of technical papers for the Desk Officers (DOs)\\
+Data collection\\
+Assistance in meetings and conferences
+\end{cvsection}
+
+\begin{cvsection}{Education}
+\entry{ETH Zurich}{September 2025 -}{Master in Comparative and International Studies}{Overall average: 5.25/6}
+Teaching: Advanced Quantitative Methods, Data Science, Political Violence
+\gap
+
+\entry{University of Geneva}{September 2023 - June 2025}{Master in Management and Public Administration}{Overall average: 5.27/6}
+Major: International Relations\\
+Teaching: Applied Methods, Political Economy\\
+Master thesis: national identities and values on militarization, large-N analysis, Prof. S. Hug \hfill {\itshape 5.5/6}
+\gap
+
+\entry{University of Leiden}{September 2024 - January 2025}{Academic exchange}{}
+Teaching: International Law
+\gap
+
+\entry{University of Geneva}{September 2024 - June 2025}{Certificate in Quantitative Methods (auditor)}{5.5/6}
+Teaching: Panel Data, Cross-Sectional Data, Data collection, Advanced Statistics
+\gap
+
+\entry{University of Geneva}{September 2020 - August 2023}{Bachelor in Political Science}{Overall average: 5.31/6}
+Major: Economics\\
+Teaching: Quantitative Methods, Comparative Politics, International Relations\\
+Bachelor thesis: Rise of Populism \& Digital Issues, large-N analysis, evidence from Switzerland \hfill {\itshape 6/6}
+\gap
+
+\entry{University of Zurich}{January 2023 - August 2023}{Academic Exchange}{}
+Teaching: Economic History, Macroeconomics
+\end{cvsection}
+
+\begin{cvsection}{Essays and Contributions}
+\begin{itemize}[leftmargin=0pt,label={},itemsep=4pt,topsep=0pt]
+  \item Simon Labarthe (2026) ``\texttt{someRpackages}. A useful toolkit for data science and AI-supported coding methods.''
+  \item Simon Labarthe (2026) ``Do left-wing or female representatives reduce violence against women? RDD evidence from Brazil''
+  \item David Juttner, Simon Labarthe, \& Nastassia Prastalo (2026) ``Does World Cup Qualification Increase Nationalism? RDD evidence from 53 countries''
+  \item Simon Labarthe (2026) ``Introducing a Militarised Interstate Dispute Predicted Probabilities dataset''
+  \item Simon Labarthe (2026) ``Economic inequality and democratic backsliding: a scoping review''
+  \item Simon Labarthe (2026) ``Assessing the suffragist peace theory''
+  \item Simon Labarthe (2026) ``Applying suffragist peace theory on militarization''
+  \item Simon Labarthe (2025) ``Does gender quota really affect government spendings priority?''
+\end{itemize}
+\end{cvsection}
+
+\begin{cvsection}{Awards}
+University of Geneva's Prize for the best research project in the Bachelor's programme in Political Science. \textit{2023}
+\end{cvsection}
+
+\begin{cvsection}{Technical Strengths}
+\begin{tabular}{@{}p{6em}@{\hskip 1em}p{0.75\textwidth}}
+\textbf{Language} & R, Python, LaTeX, HTML, CSS, Stata \\
+\textbf{Tools}    & Excel, Git, Github, Overleaf, Qualtrics, R Markdown, VSCode \\
+\end{tabular}
+\end{cvsection}
+
+\begin{cvsection}{Language Skills}
+\begin{tabular}{@{}p{6em}@{\hskip 1em}p{0.75\textwidth}}
+\textbf{French}  & Mother tongue \\
+\textbf{English} & Good written and oral skills \\
+\textbf{German}  & Written and oral skills \\
+\end{tabular}
+\end{cvsection}
+
+\begin{cvsection}{Profiles}
+\begin{tabular}{@{}p{6em}@{\hskip 1em}p{0.75\textwidth}}
+\textbf{Github}   & \texttt{\url{https://github.com/SimonLabarthe}} \\
+\textbf{LinkedIn} & \texttt{\url{https://www.linkedin.com/in/simon-e-labarthe/}} \\
+\textbf{Website}  & \texttt{\url{https://simonlabarthe.github.io/mysite/index.html}} \\
+\end{tabular}
+
+\hfill \textit{last update: \today}
+\end{cvsection}
+
+\end{document}

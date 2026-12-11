@@ -1,0 +1,43 @@
+name: Deploy static content to Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      # HERE: compiles cv/labarthe_cv.tex into a PDF on GitHub's servers at every push (no LaTeX needed on your laptop)
+      - name: Compile CV
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: labarthe_cv.tex
+          working_directory: cv
+      # HERE: puts the fresh PDF where index.html and about.html already link (media/labarthe_2026_cv.pdf, currently a 404)
+      - name: Publish CV PDF
+        run: cp cv/labarthe_cv.pdf media/labarthe_2026_cv.pdf
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

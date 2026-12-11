@@ -1,0 +1,5 @@
+apercu/
+*.aux
+*.log
+*.out
+*.pdf
