@@ -3,11 +3,13 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[left=0.75in,right=0.75in,top=0.6in,bottom=0.6in]{geometry}
+\usepackage[left=0.75in,top=0.75in,right=0.75in,bottom=0.75in]{geometry} % Document margins
 \usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, urlcolor=linkteal, linkcolor=linkteal, citecolor=linkteal}
+\colorlet{linkteal}{blue!60!green}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-
 \pagestyle{plain}
 \setlength{\parindent}{0pt}
 
@@ -28,7 +30,9 @@
 \begin{document}
 
 \cvname{Simon Labarthe}
-\cvcontact{(+41)762303270 $\diamond$ \texttt{\href{mailto:simon.labarthe@outlook.com}{simon.labarthe@outlook.com}}}
+\begin{center}
+(+41)762303270 $\diamond$ \href{mailto:simon.labarthe@outlook.com}{\texttt{simon.labarthe@outlook.com}}
+\end{center}
 
 \begin{cvsection}{Presentation}
 I intend to conduct a new master's thesis on the implications of ideologies and inequalities in the
@@ -38,14 +42,20 @@ depth action on peacebuilding.
 \end{cvsection}
 
 \begin{cvsection}{Faculty Positions}
-\entry{ETH Zurich (ICR) \& Swiss National Found}{October 2026 - December 2026}{Research Assistant}{}
-Ethnic Power Relations (EPR) Dataset Family 2021\\
-Data collection, Coding, Data processing\\
+
+\entry{ETH Zurich (GS) {\em \&} University of Oxford (GSP)}{October 2026 - }{Research Assistant}{}
+Theoretical and Methodological contributions \\
+Prof. A. Idler
+\gap
+
+\entry{ETH Zurich (ICR) {\em \&} Swiss National Found}{October 2026 - December 2026}{Research Assistant}{}
+Ethnic Power Relations (EPR) Dataset Family 2021. \url{https://icr.ethz.ch/data/epr/} \\
+Data collection\\
 Prof. L. Cederman
 \gap
 
-\entry{University of Geneva \& Swiss National Found}{June 2024 - July 2025}{Research Assistant}{}
-External Differentiated Integration in the European Administrative Space\\
+\entry{University of Geneva {\em \&} Swiss National Found}{June 2024 - July 2025}{Research Assistant}{}
+External Differentiated Integration in the European Administrative Space. \url{https://www.tandfonline.com/doi/full/10.1080/01402382.2024.2444774#d1e728}\\
 Data collection, Coding, Data processing\\
 Prof. S. Lavenex, Dr. E. Guaschino
 \end{cvsection}
@@ -88,11 +98,13 @@ Teaching: Economic History, Macroeconomics
 
 \begin{cvsection}{Essays and Contributions}
 \begin{itemize}[leftmargin=0pt,label={},itemsep=4pt,topsep=0pt]
-  \item Simon Labarthe (2026) ``\texttt{someRpackages}. A useful toolkit for data science and AI-supported coding methods.''
-  \item Simon Labarthe (2026) ``Do left-wing or female representatives reduce violence against women? RDD evidence from Brazil''
+  \item Simon Labarthe (2026) ``The Material and Ideological Payoffs of Brainrot'' {\footnotesize\url{https://simonlabarthe.github.io/mysite/media/labarthe_2026_marxism.pdf}}
+  \item Simon Labarthe (2026) ``\texttt{create.project}: One-Call Reproducible Research Projects, R Packages and Papers'' {\footnotesize\url{https://simonlabarthe.github.io/mysite/media/labarthe_2026_create_project.pdf}}
+  \item Simon Labarthe (2026) ``\texttt{someRpackages}. A useful toolkit for data science and AI-supported coding methods.'' {\footnotesize\url{https://simonlabarthe.github.io/mysite/media/labarthe_2026_myrpackages_draft.pdf}}
+  \item Simon Labarthe (2026) ``Do left-wing or female representatives reduce violence against women? RDD evidence from Brazil'' {\footnotesize\url{https://simonlabarthe.github.io/mysite/media/labarthe_2026_representation_and_violence_against_women_in_brazil.pdf}}
   \item David Juttner, Simon Labarthe, \& Nastassia Prastalo (2026) ``Does World Cup Qualification Increase Nationalism? RDD evidence from 53 countries''
-  \item Simon Labarthe (2026) ``Introducing a Militarised Interstate Dispute Predicted Probabilities dataset''
-  \item Simon Labarthe (2026) ``Economic inequality and democratic backsliding: a scoping review''
+  \item Simon Labarthe (2026) ``Introducing a Militarised Interstate Dispute Predicted Probabilities dataset'' {\footnotesize\url{https://simonlabarthe.github.io/mysite/media/labarthe_2026_mid_predicted_probabilities_database.pdf}}
+  \item Simon Labarthe (2026) ``Economic inequality and democratic backsliding: a scoping review'' {\footnotesize\url{https://simonlabarthe.github.io/mysite/media/labarthe_2026_economic_inequality_on_democracy.pdf}}
   \item Simon Labarthe (2026) ``Assessing the suffragist peace theory''
   \item Simon Labarthe (2026) ``Applying suffragist peace theory on militarization''
   \item Simon Labarthe (2025) ``Does gender quota really affect government spendings priority?''
@@ -124,6 +136,9 @@ University of Geneva's Prize for the best research project in the Bachelor's pro
 \textbf{LinkedIn} & \texttt{\url{https://www.linkedin.com/in/simon-e-labarthe/}} \\
 \textbf{Website}  & \texttt{\url{https://simonlabarthe.github.io/mysite/index.html}} \\
 \end{tabular}
+
+\gap
+\gap 
 
 \hfill \textit{last update: \today}
 \end{cvsection}
