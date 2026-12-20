@@ -14,7 +14,8 @@ Put this where the table should appear:
   :::
 
 What it does:
-  * every abbreviation in the body becomes an internal link to its row of the table;
+  * every abbreviation in the body becomes an internal link to its row of the table,
+    printed in black (not in the colour of the other links);
   * in Word the link has a ScreenTip, so hovering shows the full name
     (Ctrl+click jumps to the table); in HTML it uses a title attribute;
     in PDF it uses \pdftooltip (LaTeX package pdfcomment, loaded automatically);
@@ -45,7 +46,7 @@ local function link_for(short)
   local long, id = abbr[short], make_id(short)
   if FORMAT:match("docx") then
     return pandoc.RawInline("openxml", string.format(
-      '<w:hyperlink w:anchor="%s" w:tooltip="%s"><w:r><w:rPr><w:rStyle w:val="%s"/></w:rPr>' ..
+      '<w:hyperlink w:anchor="%s" w:tooltip="%s"><w:r><w:rPr><w:rStyle w:val="%s"/><w:color w:val="000000"/><w:u w:val="none"/></w:rPr>' ..
       '<w:t xml:space="preserve">%s</w:t></w:r></w:hyperlink>',
       id, xml_escape(long), style, xml_escape(short)))
   end
@@ -119,7 +120,7 @@ function Pandoc(doc)
   if FORMAT:match("latex") or FORMAT:match("beamer") then
     -- robust, so that it also works inside figure and table captions
     local pkg = "\\usepackage{pdfcomment}\n" ..
-      "\\DeclareRobustCommand{\\abbrtip}[3]{\\pdftooltip{\\hyperlink{#1}{#2}}{#3}}"
+      "\\DeclareRobustCommand{\\abbrtip}[3]{\\pdftooltip{\\hyperlink{#1}{\\textcolor{black}{#2}}}{#3}}"  -- black: clickable, but not coloured like the other links
     if quarto and quarto.doc and quarto.doc.include_text then
       quarto.doc.include_text("in-header", pkg)
     else
