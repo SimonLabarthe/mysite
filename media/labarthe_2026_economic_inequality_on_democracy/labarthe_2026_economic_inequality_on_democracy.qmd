@@ -160,7 +160,7 @@ if (knitr::is_latex_output()) {
 
 ## Characteristics of Sources of Evidence
 
-### Temporality and Motivations {.unnumbered}
+### Temporality and Motivations
 
 @tbl-characteristics summarises the principal characteristics of the selected articles. The corpus comprises 24 articles published between 2012 and 2025, with more than half appearing after 2022. The temporal distribution of publications reveals three notable spikes. The first occurs in 2016--2017, the second in 2020--2021, and the third in 2024--2025. These peaks may be concomitant with major social and political events. The first and third spikes coincide with the election and re-election of Donald Trump, while the second aligns with the COVID-19 pandemic. This pattern could suggest that the scientific literature on economic inequalities and democratic backsliding is, at least partly, reactive to major political and societal shocks.
 
@@ -184,12 +184,13 @@ When looking more in detail, relatively little variation is observed in the moti
 
 : Study characteristics ($N = 24$) {#tbl-characteristics}
 
+{{< pagebreak >}}
 
-### Geographical Concentration {.unnumbered}
+### Geographical Concentration 
 
 Most of the articles were conducted in North America (37%), Asia (29%) and Europe (29%), with only 1 article not belonging to these regions: the one from @islam_wealth_2018 from Australia. This denotes a clear monopoly held by the most industrialised regions on the study of democratic backsliding and economic inequalities.
 
-### Terminology and Fields {.unnumbered}
+### Terminology and Fields 
 
 Of the 24 analysed articles, the top used keywords were "inequality" (18%), "democratic backsliding" (8%), "democracy" (7%), "authoritarianism" (2%), "populism" (2%). Also, @acemoglu_simple_2006 was the most frequently cited framework in the literature reviews. The dominance of economics (42%) and political science (33%) in this literature fundamentally shapes the scientific understanding of the inequality--democracy nexus, constructing it primarily as a problem of political economy. This perspective aims to modell macro-level, structural relationships---such as how concentrated wealth distorts policy through lobbying (elite power theory) or how the skew of the income distribution alters the median voter's redistributive preferences. Consequently, our knowledge is robust on questions of material incentives, institutional rules, and aggregate electoral outcomes. However, this disciplinary lens carries inherent blind spots, as discussed in the part dedicated to the identification of gaps.
 
@@ -197,7 +198,7 @@ Of the 24 analysed articles, the top used keywords were "inequality" (18%), "dem
 
 The literature reveals a notable absence of unified conceptual frameworks for democratic backsliding, yet scholars have advanced diverse interpretations of the phenomenon. Analysis of the included studies reveals two distinct approaches to conceptualising democratic backsliding, each reflecting different analytical priorities and methodological commitments.
 
-### Deficit-Based Approaches: Democracy as a Baseline {.unnumbered}
+### Deficit-Based Approaches: Democracy as a Baseline
 
 The first approach conceptualises democratic backsliding as the erosion or weakening of established democratic principles. These studies operationalise backsliding through deviation from normative democratic standards, typically grounding their analysis in procedural definitions of democracy.
 
@@ -207,7 +208,7 @@ Similarly, @islam_wealth_2018 grounds the analysis of democratic backsliding in 
 
 Within this approach, some scholars emphasise specific institutional dimensions. @koos_supply-side_2025 conceptualises democratic backsliding as a backlash against liberal democracy and its core polyarchical features, operationalised through an "Anti-pluralism Index" measuring real-world attacks on institutions and a "Populism Index." @rau_income_2025 focuses on executive aggrandisement, conceptualising backsliding as "power-aggrandizing elected heads of government flouting norms and institutions," measured through significant declines in V-Dem horizontal and vertical accountability indicators.
 
-### Mechanism-Focused Approaches: Processes and Drivers {.unnumbered}
+### Mechanism-Focused Approaches: Processes and Drivers 
 
 The second approach eschews comprehensive definitional frameworks in favour of examining specific mechanisms, processes, or societal conditions that drive democratic backsliding. These studies privilege granular analysis of particular causal pathways over broad institutional assessments.
 
@@ -215,13 +216,13 @@ The second approach eschews comprehensive definitional frameworks in favour of e
 
 @lee_perceptions_2024 adopt a sociological lens, conceptualising democratic backsliding through societal anomie and alienation as contributors to societal fragmentation, measured by survey proxies for distrust, exploitation, and indifference. In contrast, @mortenson_benefit_2025 employs a rational choice framework, conceptualising backsliding as citizens "trading democratic principles for material well-being," measured through revealed preferences in conjoint experiments involving attributes such as political equality and rule of law.
 
-### Conceptual Diversity and Analytical Implications {.unnumbered}
+### Conceptual Diversity and Analytical Implications 
 
 This bifurcation in conceptual approaches reflects broader epistemological differences within the field. Deficit-based approaches offer comprehensive assessments but may obscure the specific causal mechanisms driving backsliding. Mechanism-focused approaches provide granular insights into particular pathways but sacrifice holistic understanding of systemic democratic degradation. As a result, the literature map different kinds of mechanisms and offer a good variety in approachs.
 
 ## The Designs: An Overview
 
-### Methodological Approaches and Dominant Models {.unnumbered}
+### Methodological Approaches and Dominant Models
 
 Almost all research strategies were based on statistical analysis of large-N databases (92%) with some varieties in the operationalisation of economic inequalities and democratic backsliding.
 
@@ -233,7 +234,7 @@ The rest has favoured unique approaches such as the perception of inequalities u
 
 Otherwise, two papers escaped from the use of pure statistical models. The first paper mobilises the scientific literature to explain the role of inequalities in the formations of groups, and their consequences in terms of leadership. The one from @ronay_inequality_2020 focusing on psychological aspects of inequalities on the selection of leaders. The second one from @sajo_social_2021 examining from the point of view of sociology the role of the economic inequalities in the Hungarian democratic backsliding. This quasi-absence of research on the micro-foundations of the link between economic inequalities and democratic backsliding constitutes a core gap, as discussed at the end of this section.
 
-### Geographical Scope {.unnumbered}
+### Geographical Scope 
 
 The geographical scope is not very varied. Almost every research focuses on a cross-national comparison (75%). Only few exceptions exist. The article from @deinla_neither_2025 is particularly interesting for its originality. Focusing on the Philippines, the authors choosed the individual and regional level of analysis. Instead of directly measuring the effect of economic inequalities on democratic backsliding across countries, authors have led a survey over thousands of Filipino students to assess their support of democracy depending on socio-economic factors. @deinla_neither_2025 argue that there is an "intergenerational disconnect" in democratic values, in which individuals born from the 1980s to early 1990s are more prone to be disillusioned with democracy, and more inclined to support illiberalism and populism. It is argued that economic inequalities foster authoritarian nostalgia, conducting in a growing support of strongmen with superficial trust. Authors found that, across Filipino youth, economic inequalities underpin most authoritarian attitudes. However, this study focuses on self-reported income of respondents to predict their support for democratic institutions. As a result, we learn about how attitudes vary depending on how poor or how rich individuals are but not depending on by how much the difference between rich and poor individuals affects the aggregated support for democratic principles.
 
