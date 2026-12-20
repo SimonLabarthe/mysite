@@ -19,6 +19,7 @@ filters:
   - at: pre-quarto     # words per section, printed in the terminal at every render
     path: main_files/section-words.lua
   - main_files/abbreviations.lua   # abbr-list: in the paper become links: hover = full name, click = the table
+  - main_files/landscape.lua       # ::: {.landscape} wide tables on landscape pages, no blank half page before
 format:
   pdf:                 # look: main_files/header.tex (link colours, margins, fonts, spacing)
     from: markdown+mark

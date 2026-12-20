@@ -87,7 +87,12 @@ local function build_table()
   local md = {"| Abbreviation | Full name |", "|:--|:--|"}
   for _, k in ipairs(keys) do
     local long = abbr[k]:gsub("|", "\\|")
-    table.insert(md, string.format("| [%s]{#%s} | %s |", k, make_id(k), long))
+    -- PDF: \hypertarget, the anchor \hyperlink jumps to (a [..]{#id} span gives a \label
+    -- instead: the link then goes to page 1, and the \label pushes the cell one line down)
+    local cell = (FORMAT:match("latex") or FORMAT:match("beamer"))
+      and string.format("`\\hypertarget{%s}{%s}`{=latex}", make_id(k), latex_escape(k))
+      or string.format("[%s]{#%s}", k, make_id(k))
+    table.insert(md, string.format("| %s | %s |", cell, long))
   end
   return pandoc.read(table.concat(md, "\n"), "markdown").blocks
 end

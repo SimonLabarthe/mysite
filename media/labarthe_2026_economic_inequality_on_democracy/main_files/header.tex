@@ -28,7 +28,8 @@
 \usepackage{caption}
 \captionsetup{font=small, labelfont=bf}
 \usepackage{float}     % [H] placement when you really need it
-\usepackage{pdflscape} % \begin{landscape} for wide tables
+\usepackage{pdflscape} % landscape pages: write ::: {.landscape} in the paper (main_files/landscape.lua)
+\usepackage{afterpage} % lets landscape pages wait until the current page is full
 
 % ---- Maths, diagrams ------------------------------------------------
 \usepackage{amsmath, amssymb}
