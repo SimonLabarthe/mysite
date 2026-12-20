@@ -1,14 +1,12 @@
 ---
-title: 'Democracy -- Economic Inequality and Democratic Backsliding'
-subtitle: 'A Scoping Review'
-author: 'Simon Labarthe`\thanks{ETH Zurich. \\\indent \href{mailto:slabarthe@student.ethz.ch}{slabarthe@student.ethz.ch}. \\\indent Student no.~20-307-682.}`{=latex}'
-thanks: 'Word count: {{< words-body >}} words (excluding abstract, notes and references).'
+title: 'Economic Inequality and Democratic Backsliding: a Scoping Review'
+author: 'Simon Labarthe'
 date: '2026-02-01'
-date-format: 'MMMM YYYY'
+date-format: 'MMMM D, YYYY'
 abstract: |
   **Background:** Rising economic inequality and democratic backsliding are two defining trends of the 21st century. While a growing body of research examines their relationship, it remains unclear how economic inequality is conceptualized, measured, and empirically linked to democratic backsliding across the literature.
 
-  **Objectives:** This study maps the existing empirical research on the relationship between economic inequality and democratic backsliding published before 2026. 3 research questions are asked: (1) what patterns exist between the publications related to economic inequalities and democratic backsliding; (2) how does the empirical literature conceptualize, measure, and analyze this relationship
+  **Objectives:** This study maps the existing empirical research on the relationship between economic inequality and democratic backsliding published before 2026. 3 research questions are asked: (i) what patterns exist between the publications related to economic inequalities and democratic backsliding; (ii) how does the empirical literature conceptualize, measure, and analyze this relationship; and (iii) what *vacuums* exists.
 
   Using a scoping review methodology, the paper identifies dominant theoretical frameworks, data sources, methodological approaches, and reported empirical patterns. Rather than adjudicating causal claims, the review clarifies where scholarly consensus exists, where findings diverge, and where significant research gaps remain.
 
@@ -20,6 +18,7 @@ abstract: |
 lang: en-GB
 bibliography: references.bib
 csl: main_files/apa.csl
+toc: false
 abbr-list:
   CSES: Comparative Study of Electoral Systems
   PRISMA-ScR: Preferred Reporting Items for Systematic Reviews and Meta-Analyses Extension for Scoping Reviews
@@ -32,8 +31,6 @@ nocite: |
 # settings (format, filters, word count): _quarto.yml, kept up to date by
 # create.paper::update_papers(). to change one for this paper only, write it here
 ---
-
-{{< pagebreak >}}
 
 # Introduction {#sec-intro}
 
@@ -119,7 +116,7 @@ The study selection process followed four stages: identification, screening, che
 
 This review draws on an original database on economic inequalities and democratic backsliding, developed in Excel specifically for the purposes of this study. Each full-text article was carefully reviewed and coded using a standardised extraction grid (Table \ref{tab:extraction}). To enhance the clarity of this scoping review, the collection of data items and the presentation of results follow the structure of a conventional scientific article. The analysis begins with a presentation of each paper, followed by a discussion of its theoretical and conceptual contributions. The methods and data are then described, before turning to the main findings and the identification of remaining gaps in the literature.
 
-# RESULTS {#sec-results}
+# Results {#sec-results}
 
 Table \ref{tab:extraction} presents the data extraction framework used in the scoping review. It includes key elements relevant to addressing Research Question 1, such as authorship, year of publication, and study motivation. In addition, the table incorporates variables that are essential for Research Questions 2 and 3, including definitions and measures of democracy and democratic backsliding, methodological approaches, and data sources.
 
@@ -266,7 +263,7 @@ Fourth, the dominance of Gini and top income shares in the corpus implies that m
 
 Fifth, and probably the consequence of the occidental monopoly on the debate, the focus is very narrow in terms of form of democracy. For instance, influential indices such as Freedom House, V-Dem, or liberal democracy scales tend to embed liberal individualist norms (civil liberties, competitive elections, party pluralism) as core, while treating other dimensions---like communal decision-making, socio-economic equality, or collective rights---as optional add-ons or secondary outcomes. Absolutely no studies have looked at other forms of democracy. Here also, the theoretical mechanisms of inequality conflating with democratic principles should apply and need to be measured in order to tackle this threat.
 
-# DISCUSSION {#sec-discussion}
+# Discussion {#sec-discussion}
 
 This scoping review is subject to several limitations inherent to its design and operational choices. First, the review is constrained by its search and selection protocol. While the use of two major multidisciplinary databases (Web of Science and Scopus) ensures a focus on high-impact, peer-reviewed literature and enhances reproducibility, it necessarily excludes relevant works published in books, book chapters, working paper series, or journals not indexed in these databases. This is particularly consequential for capturing scholarship from the Global South or interdisciplinary work published in area studies or less prominent outlets, potentially reinforcing the very "core--periphery" bias in knowledge production that the review identifies. Furthermore, the restriction to English-language publications introduces a significant linguistic and, by extension, reinforces the geographical bias.
 
@@ -280,7 +277,7 @@ Finally, the analytical focus of the review, while comprehensive, necessarily pr
 
 Nevertheless, these limitations do not undermine the central value of this review in mapping a fragmented field and identifying critical gaps. Rather, they explicitly define the boundaries of the synthesised evidence and underscore that the presented findings are a function of specific methodological choices. Future research can build upon this foundation by expanding search parameters, incorporating quality appraisal, and delving deeper into the specific thematic and methodological sub-questions that this broad scoping exercise has brought to light.
 
-# CONCLUSION {#sec-conclusion}
+# Conclusion {#sec-conclusion}
 
 This scoping review provides the first systematic map of the empirical literature examining the relationship between economic inequality and democratic backsliding, synthesising evidence from 24 peer-reviewed articles published between 2012 and 2025. The corpus reveals a field characterised by significant disciplinary concentration, methodological homogeneity, and geographical imbalance, yet also marked by notable theoretical diversity in proposed causal mechanisms.
 
@@ -298,12 +295,14 @@ For policymakers, the review underscores that economic inequality poses a multi-
 
 Ultimately, this review demonstrates that while the empirical study of inequality and democratic backsliding has gained momentum in recent years---particularly in response to visible political crises---it remains an intellectually and geographically fragmented field. The diversity of causal mechanisms proposed across studies suggests that inequality's relationship to democracy is genuinely complex and multifaceted, rather than reducible to a single universal logic. This complexity demands continued theoretical refinement, methodological pluralism, and deliberate efforts to decentre Western epistemologies and incorporate voices, contexts, and democratic traditions from across the globe. Only through such broadening can the field generate knowledge adequate to the global challenge of sustaining democracy in an era of rising inequality.
 
-# Abbreviations {.unnumbered}
-
-::: {#abbreviations}
-:::
+**Acknowledgements.** The author thanks Zhang et al., who must be clearly better at being president than Manumax. *Conflict of interest.* The author's economic situation is also backsliding.
 
 # References {.unnumbered}
 
 ::: {#refs}
+:::
+
+# Appendix {.unnumbered}
+
+::: {#abbreviations}
 :::
