@@ -3,6 +3,7 @@
 # render by-products (the PDF is kept: projects.html links to it)
 /*.tex
 /*.log
+/*.aux
 /*.upa
 /*.upb
 /labarthe_2026_economic_inequality_on_democracy_files/
