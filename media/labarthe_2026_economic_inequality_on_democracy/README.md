@@ -1,7 +1,7 @@
 # Economic Inequality and Democratic Backsliding: A Scoping Review
 
 Quarto replication of Labarthe (2026), term paper for *Democracy* (ETH Zurich, autumn 2025).
-The PDF on the website, `../labarthe_2026_economic_inequality_on_democracy.pdf`, is rendered from this folder.
+The website (`projects.html`, `index.html`) links directly to the PDF rendered in this folder: render the paper and the PDF is already in place.
 
 ## Files
 
@@ -23,9 +23,10 @@ Needs only base R and `knitr`.
 
 1. if the template in the `create.paper` source folder changed, it reinstalls `create.paper`;
 2. `update_papers()` gives this paper the new `_quarto.yml` and `main_files/`, renders it,
-   commits it, copies the PDF to `media/`, and pushes the website.
+   commits it with its PDF, and pushes the website. a render you made yourself (RStudio Render
+   button) is committed and pushed the same way.
 
-A paper with uncommitted changes is skipped, so commit your edits to the `.qmd` first.
+A paper with uncommitted changes (other than its PDF) is skipped, so commit your edits to the `.qmd` first.
 
 ## Differences with the original (LaTeX, 2026-02-01)
 

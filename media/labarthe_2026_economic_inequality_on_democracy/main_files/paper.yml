@@ -2,6 +2,5 @@
 # yours: auto_update (false = leave it alone), site_pdf (its name on the website)
 paper: labarthe_2026_economic_inequality_on_democracy.qmd
 auto_update: true
-site_pdf: labarthe_2026_economic_inequality_on_democracy.pdf
 template_version: 0.1.0
 template_hash: 3a0730c3c43b682a464ede468bea89e6

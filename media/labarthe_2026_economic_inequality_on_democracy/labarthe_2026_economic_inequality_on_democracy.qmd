@@ -122,7 +122,7 @@ Table \ref{tab:extraction} presents the data extraction framework used in the sc
 
 Such a database will be useful for a preliminary quantitative analysis to catch some trends in the literature via a computing of frequency of characteristics. Also, it offers an intuitive way to gather the information.
 
-::: {.landscape margin="1.5cm"}
+::: {.landscape}
 
 ```{r}
 #| label: extraction
