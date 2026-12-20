@@ -1,0 +1,1121 @@
+---
+title: "data_tirds4"
+author: "Simon Labarthe"
+date: "2026-05-18"
+output: html_document
+---
+
+# BRA
+
+## elections
+
+```{r}
+library(tidyverse)     
+library(electionsBR)
+
+candidate16 <- elections_tse(year = 2016, type = "candidate")
+saveRDS(candidate16, "candidate16.rds")
+
+candidate20 <- elections_tse(year = 2020, type = "candidate")
+saveRDS(candidate20, "candidate20.rds")
+
+candidate24 <- elections_tse(year = 2024, type = "candidate")
+saveRDS(candidate24, "candidate24.rds")
+
+vote_mun_zone16 <- elections_tse(year = 2016, type = "vote_mun_zone")
+saveRDS(vote_mun_zone16, "vote_mun_zone16.rds")
+
+vote_mun_zone20 <- elections_tse(year = 2020, type = "vote_mun_zone")
+saveRDS(vote_mun_zone20, "vote_mun_zone20.rds")
+
+vote_mun_zone24 <- elections_tse(year = 2024, type = "vote_mun_zone")
+saveRDS(vote_mun_zone24, "vote_mun_zone24.rds")
+```
+
+## clean
+
+```{r}
+rm(list=ls())
+
+begin <- Sys.time()
+
+# candidate
+candidate16 <- readRDS("candidate16.rds") %>% 
+  select(
+    DS_CARGO, 
+    ANO_ELEICAO, 
+    NM_CANDIDATO,
+    DS_GENERO, 
+    NM_PARTIDO,
+    DT_NASCIMENTO,
+    CD_GRAU_INSTRUCAO, 
+    CD_ESTADO_CIVIL
+  )
+
+candidate20 <- readRDS("candidate20.rds") %>% 
+  select(
+    DS_CARGO, 
+    ANO_ELEICAO, 
+    NM_CANDIDATO,
+    DS_GENERO, 
+    NM_PARTIDO,
+    DT_NASCIMENTO,
+    CD_GRAU_INSTRUCAO, 
+    CD_ESTADO_CIVIL
+  )
+
+candidate24 <- readRDS("candidate24.rds") %>% 
+  select(
+    DS_CARGO, 
+    ANO_ELEICAO, 
+    NM_CANDIDATO,
+    DS_GENERO, 
+    NM_PARTIDO,
+    DT_NASCIMENTO,
+    CD_GRAU_INSTRUCAO, 
+    CD_ESTADO_CIVIL
+  )
+
+# check
+identical(names(candidate16), names(candidate20))
+identical(names(candidate20), names(candidate24))
+
+# rbind
+candidate1624 <- rbind(candidate16, candidate20, candidate24)
+saveRDS(candidate1624, "candidate1624.rds")
+
+library(dplyr)
+
+# only mayoral
+candidate1624net <- candidate1624 %>% 
+  filter(DS_CARGO == "PREFEITO") %>% 
+  select(-DS_CARGO)
+
+# rename parties
+# Renommer les partis (1 = gauche, 0 = droite/centre)
+party_mapping <- c(
+  # GAUCHE (1)
+  "PARTIDO DOS TRABALHADORES" = 1,                      # PT
+  "PARTIDO COMUNISTA DO BRASIL" = 1,                    # PCdoB
+  "REDE SUSTENTABILIDADE" = 1,                          # REDE
+  "PARTIDO SOCIALISTA BRASILEIRO" = 1,                  # PSB
+  "PARTIDO SOCIALISMO E LIBERDADE" = 1,                 # PSOL
+  "PARTIDO DEMOCRÁTICO TRABALHISTA" = 1,                # PDT (centre-gauche historically)
+  "PARTIDO VERDE" = 1,                                  # PV
+  "PARTIDO SOCIALISTA DOS TRABALHADORES UNIFICADO" = 1, # PSTU
+  "PARTIDO DA CAUSA OPERÁRIA" = 1,                      # PCO
+  "PARTIDO COMUNISTA BRASILEIRO" = 1,                   # PCB
+  "UNIDADE POPULAR" = 1,                                # UP
+  "PARTIDO PÁTRIA LIVRE" = 1,                           # PPL
+  "PARTIDO HUMANISTA DA SOLIDARIEDADE" = 1,             # PHS (sometimes left)
+  "PARTIDO SOCIALISTA DOS TRABALHADORES UNIFICADO" = 1, # PSTU
+  
+  # CENTRE / DROITE (0)
+  "PARTIDO DO MOVIMENTO DEMOCRÁTICO BRASILEIRO" = 0,    # PMDB
+  "MOVIMENTO DEMOCRÁTICO BRASILEIRO" = 0,               # MDB
+  "PARTIDO PROGRESSISTA" = 0,                           # PP
+  "PROGRESSISTAS" = 0,                                  # PP (same)
+  "PARTIDO SOCIAL DEMOCRÁTICO" = 0,                     # PSD
+  "PARTIDO DA REPÚBLICA" = 0,                           # PR (defunct, was centrist)
+  "PARTIDO DA SOCIAL DEMOCRACIA BRASILEIRA" = 0,        # PSDB
+  "DEMOCRATAS" = 0,                                     # DEM (now UNIÃO)
+  "PARTIDO ECOLÓGICO NACIONAL" = 0,                     # PEN
+  "PARTIDO DA MOBILIZAÇÃO NACIONAL" = 0,                # PMN
+  "PARTIDO REPUBLICANO BRASILEIRO" = 0,                 # PRB (now Republicanos)
+  "PARTIDO REPUBLICANO DA ORDEM SOCIAL" = 0,            # PROS
+  "PARTIDO SOCIAL DEMOCRATA CRISTÃO" = 0,               # PSDC
+  "PARTIDO REPUBLICANO PROGRESSISTA" = 0,               # PRP
+  "PARTIDO POPULAR SOCIALISTA" = 0,                     # PPS (now Cidadania)
+  "SOLIDARIEDADE" = 0,                                  # SD
+  "PARTIDO SOCIAL CRISTÃO" = 0,                         # PSC
+  "PARTIDO TRABALHISTA BRASILEIRO" = 0,                 # PTB
+  "PARTIDO TRABALHISTA DO BRASIL" = 0,                  # PTdoB (now Patriota)
+  "PARTIDO SOCIAL LIBERAL" = 0,                         # PSL (now merged)
+  "PARTIDO RENOVADOR TRABALHISTA BRASILEIRO" = 0,       # PRTB
+  "PARTIDO TRABALHISTA CRISTÃO" = 0,                    # PTC
+  "PARTIDO TRABALHISTA NACIONAL" = 0,                   # PTN
+  "PARTIDO DA MULHER BRASILEIRA" = 0,                   # PMB
+  "PATRIOTA" = 0,                                       # PATRI
+  "PODEMOS" = 0,                                        # PODE
+  "PARTIDO LIBERAL" = 0,                                # PL
+  "DEMOCRACIA CRISTÃ" = 0,                              # DC
+  "AVANTE" = 0,                                         # AVANTE
+  "REPUBLICANOS" = 0,                                   # REPUBLICANOS
+  "PARTIDO NOVO" = 0,                                   # NOVO
+  "CIDADANIA" = 0,                                      # CIDADANIA (ex-PPS)
+  "UNIÃO BRASIL" = 0,                                   # UNIÃO
+  "PARTIDO RENOVAÇÃO DEMOCRÁTICA" = 0,                  # PRD
+  "PARTIDO RENOVACAO DEMOCRATICA" = 0,                  # PRD (typo)
+  "AGIR" = 0,                                           # AGIR (ex-PTC)
+  "MOBILIZAÇÃO NACIONAL" = 0                            # MOBILIZA (ex-PMN)
+)
+
+candidate1624net$left <- party_mapping[candidate1624net$NM_PARTIDO]
+saveRDS(candidate1624net, "candidate1624net.rds")
+
+# vote mun
+vote_mun_zone16 <- readRDS("vote_mun_zone16.rds") %>% 
+  select(
+    DS_CARGO,
+    ANO_ELEICAO, 
+    NM_CANDIDATO,
+    NM_UE,
+    CD_MUNICIPIO,
+    QT_VOTOS_NOMINAIS_VALIDOS, 
+    DS_SIT_TOT_TURNO
+  )
+
+vote_mun_zone20 <- readRDS("vote_mun_zone20.rds")%>% 
+  select(
+    DS_CARGO,
+    ANO_ELEICAO, 
+    NM_CANDIDATO,
+    NM_UE,
+    CD_MUNICIPIO,
+    QT_VOTOS_NOMINAIS_VALIDOS, 
+    DS_SIT_TOT_TURNO
+  )
+
+vote_mun_zone24 <- readRDS("vote_mun_zone24.rds") %>% 
+  select(
+    DS_CARGO,
+    ANO_ELEICAO, 
+    NM_CANDIDATO,
+    NM_UE,
+    CD_MUNICIPIO,
+    QT_VOTOS_NOMINAIS_VALIDOS, 
+    DS_SIT_TOT_TURNO
+  )
+
+# check
+identical(names(vote_mun_zone16), names(vote_mun_zone24))
+identical(names(vote_mun_zone20), names(vote_mun_zone24))
+
+# rbind
+vote_mun_zone1624 <- rbind(vote_mun_zone16, 
+                           vote_mun_zone20, 
+                           vote_mun_zone24)
+saveRDS(vote_mun_zone1624, "vote_mun_zone1624.rds")
+
+# only mayoral
+vote_mun_zone1624net <- vote_mun_zone1624 %>% 
+  filter(DS_CARGO == "Prefeito") %>% 
+  select(-DS_CARGO)
+
+saveRDS(vote_mun_zone1624net, "vote_mun_zone1624net.rds")
+
+# elections = vote mun + candidates
+elections1624 <- vote_mun_zone1624net %>% merge(candidate1624net, by = c("ANO_ELEICAO", "NM_CANDIDATO"))
+saveRDS(elections1624, "elections1624.rds")
+
+library(tidyverse)
+
+# margins of victory
+elections1624temp <- elections1624 %>% 
+  group_by(NM_UE, ANO_ELEICAO) %>%
+  mutate(
+    total_votes = sum(QT_VOTOS_NOMINAIS_VALIDOS, na.rm = TRUE),
+    vote_share = (QT_VOTOS_NOMINAIS_VALIDOS / total_votes) * 100, 
+    winner_vote_share = max(vote_share, na.rm = TRUE),
+    second_vote_share = ifelse(
+      n_distinct(NM_CANDIDATO) >= 2,
+      sort(vote_share, decreasing = TRUE)[2],
+      NA_real_
+    ),
+    margin = ifelse(
+      vote_share == winner_vote_share,
+      winner_vote_share - ifelse(is.na(second_vote_share), 0, second_vote_share),
+      vote_share - winner_vote_share
+    )
+  ) %>%
+  arrange(desc(vote_share)) %>%
+  slice_head(n = 2) %>%
+  ungroup() %>% 
+  mutate(
+    female = ifelse(DS_GENERO == "FEMININO", 1, 0), 
+    birth_year = as.numeric(substr(DT_NASCIMENTO, 7, 10)),
+    age = ANO_ELEICAO - birth_year
+  ) %>% 
+  group_by(NM_CANDIDATO) %>% 
+  slice(1) %>% 
+  filter(margin != abs(100)) %>% 
+  ungroup()
+
+elections1624net <- elections1624temp %>% 
+  select(
+    municipality = NM_UE, 
+    year = ANO_ELEICAO,
+    margin,
+    female, 
+    left, 
+    age,
+    education = CD_GRAU_INSTRUCAO)
+
+saveRDS(elections1624net, "elections1624net.rds")
+
+(Sys.time() - begin)
+```
+## outcome variable
+
+```{r}
+begin <- Sys.time()
+
+library(readr)
+library(dplyr)
+library(tidyr)
+library(stringr)
+
+read_tabnet <- function(filepath) {
+  lignes <- readLines(filepath, encoding = "latin1")
+  
+  header_idx <- which(str_starts(lignes, '"'))[1]
+  fin_idx    <- which(str_starts(lignes, ' Fonte'))[1] - 1
+  
+  df <- read_delim(
+    I(paste(lignes[header_idx:fin_idx], collapse = "\n")),
+    delim          = ";",
+    locale         = locale(encoding = "latin1"),
+    na             = c("-", ""),
+    show_col_types = FALSE
+  )
+  
+  df[!str_detect(df[[1]], "^\"?Total\"?$"), ]
+}
+
+viol_wide <- read_tabnet("vaw.csv")
+
+viol_wide <- viol_wide |>
+  rename(municipio_raw = 1) |>
+  mutate(
+    codigo_ibge = as.character(str_extract(municipio_raw, "^\\d{6}")),
+    municipality = str_trim(str_remove(municipio_raw, "^\\d{6}\\s*"))
+  ) |>
+  select(codigo_ibge,
+         municipality, 
+         everything(), 
+         -municipio_raw)
+
+viol_long <- viol_wide |>
+  select(-Total) |>
+  pivot_longer(
+    cols      = -c(municipality, codigo_ibge),
+    names_to  = "ano",
+    values_to = "n_viol_feminino"
+  ) |>
+  mutate(
+    year            = as.integer(ano),
+    ipvaw = replace_na(n_viol_feminino, 0L)
+  )
+
+glimpse(viol_long)
+
+violence1625net <- viol_long
+
+saveRDS(violence1625net, "violence1625net.rds")
+
+(Sys.time() - begin)
+```
+
+## controls
+
+```{r}
+begin <- Sys.time()
+
+install.packages("healthbR")
+library(healthbR)
+
+pop_municipios_2022 <- censo_populacao(
+  year = 2022,                     
+  territorial_level = "municipality"  
+)
+
+glimpse(pop_municipios_2022)
+
+library(dplyr)
+
+population <- pop_municipios_2022 %>%
+  select(
+    d1c,  
+    population = v
+  ) %>%
+  mutate(
+    codigo_ibge = substr(as.character(d1c), 1, 6),
+    population = as.numeric(population)
+  )
+
+head(population)
+
+saveRDS(population, "population.rds")
+
+(Sys.time() - begin)
+```
+
+# FINAL DATA
+
+## merge
+
+```{r}
+rm(list=ls())
+begin <- Sys.time()
+
+elections1624net <- readRDS("elections1624net.rds")
+violence1625net <- readRDS("violence1625net.rds")
+population <- readRDS("population.rds")
+
+library(dplyr)
+violence1625net <- violence1625net %>% left_join(population, by = "codigo_ibge") %>% 
+  filter(year == 2017 | year == 2021 | year == 2025) %>% 
+  mutate(
+    ipvaw = ifelse(is.na(ipvaw), 0, ipvaw),
+    ipvaw_rate = ipvaw / population * 100000
+    )
+
+remove_accents <- function(x) {
+  x %>%
+    str_to_upper() %>%
+    stri_trans_general(id = "Latin-ASCII")  
+}
+
+library(stringi)
+library(stringr)
+
+elections1624net <- elections1624net %>%
+  mutate(municipality = remove_accents(municipality), 
+         year = year + 1)
+
+violence1625net <- violence1625net %>%
+  mutate(municipality = remove_accents(municipality))
+
+data <- elections1624net %>% 
+  filter(education > 0 & education < 8) %>% 
+  left_join(violence1625net, by = c("municipality", "year")) %>% 
+  mutate(
+    population = log(population), 
+  ) %>% 
+  select(municipality , 
+         year, 
+         ipvaw_rate,
+         margin, 
+         female, 
+         left, 
+         age, 
+         education, 
+         population
+         ) %>% 
+  filter(abs(margin) < 15)
+
+saveRDS(data, "data.rds")
+
+(Sys.time() - begin)
+```
+
+# DESCRIPTIVE STATISTICS
+
+```{r}
+data <- readRDS("data.rds")
+
+library(stargazer)
+
+vars_desc <- as.data.frame(data[, c("ipvaw_rate", 
+                                    "margin", 
+                                    "female", 
+                                    "left", 
+                                    "age", 
+                                    "education", 
+                                    "population")])
+
+stargazer(vars_desc,
+          type = "latex",
+          covariate.labels = c("IPVAW Rate (per 100k)",
+                               "Margin of Victory (pp)",
+                               "Female Mayor (0/1)",
+                               "Left-wing Mayor (0/1)",
+                               "Age (years)",
+                               "Education Level (1-7)",
+                               "Population"),
+          out = "table_descriptives.tex", 
+          itle = "Descriptive Statistics"
+)
+```
+
+## left vs right races
+
+```{r}
+data <- readRDS("data.rds")
+
+left <- data %>% 
+  group_by(municipality, year) %>% 
+  filter(sum(left == 1) == 1) %>% 
+  ungroup()
+
+left <- left %>% 
+  mutate(
+    d = ifelse(margin > 0, 1, 0), 
+    z = round(margin, 1), 
+    y = round(ipvaw_rate, 1)
+  ) %>% 
+  filter(abs(z) < 10)
+
+
+saveRDS(left, "left.rds")
+```
+
+## female vs male races
+
+```{r}
+data <- readRDS("data.rds")
+
+female <- data %>% 
+  group_by(municipality, year) %>% 
+  filter(sum(female == 1) == 1) %>% 
+  ungroup()
+
+female <- female %>% 
+  mutate(
+    d = ifelse(margin > 0, 1, 0), 
+    z = round(margin, 1), 
+    y = round(ipvaw_rate, 0.1)
+  ) %>% 
+  filter(abs(z) < 10)
+
+
+saveRDS(female, "female.rds")
+```
+
+## left male vs right female mixed races
+
+```{r}
+data <- readRDS("data.rds")
+
+left_male <- data %>% 
+  group_by(municipality, year) %>% 
+  filter(sum(female == 1) == 1, 
+         sum(left == 1) == 1) %>% 
+  filter(left == 1 & female == 0) %>% 
+  ungroup()
+
+left_male <- left_male %>% 
+  mutate(
+    d = ifelse(margin > 0, 1, 0), 
+    z = round(margin, 1), 
+    y = round(ipvaw_rate, 1)
+  ) %>% 
+  filter(abs(z) < 10)
+
+saveRDS(left_male, "left_male.rds")
+```
+
+## left female vs right female
+
+```{r}
+data <- readRDS("data.rds")
+
+left_female <- data %>% 
+  group_by(municipality, year) %>% 
+  filter(sum(female == 1) == 2, 
+         sum(left == 1) == 1) %>% 
+  filter(left == 1 & female == 1) %>% 
+  ungroup()
+
+left_female <- left_female %>% 
+  mutate(
+    d = ifelse(margin > 0, 1, 0), 
+    z = margin, 
+    y = ipvaw_rate
+  ) 
+
+saveRDS(left_female, "left_female.rds")
+```
+
+
+# RDD MODELS
+
+## Run
+
+```{r}
+library(rdrobust)
+
+
+data <- left
+#data <- female
+#data <- left_male
+#data <- left_female
+
+# Variable "z" is our running variable
+baseline <- rdrobust(y = data$y,
+         x = data$z,
+         c = 0,
+         p = 3, 
+         kernel = "tri",
+         h = 11,
+         masspoints = "adjust")
+
+model_mserd <- rdrobust(y = data$y,
+         x = data$z,
+         c = 0,
+         p = 3, 
+         kernel = "tri",
+         bwselect = "mserd",
+         masspoints = "adjust")
+
+model_cerrd <- rdrobust(y = data$y, 
+                        x = data$z, 
+                        c = 0, 
+                        p = 3, 
+                        kernel = "tri", 
+                        bwselect = "cerrd", 
+                        masspoints = "adjust")
+
+## Extract data and print table
+library(rdrobust)
+library(stargazer)
+library(webshot)
+
+# model selection
+models <- list(
+  b = baseline,
+  mserd = model_mserd,
+  cerrd = model_cerrd
+)
+
+# extract the values
+extract_rdd_results <- function(model, model_name) {
+data.frame(
+    Model = model_name,
+    Estimate = model$coef[1],           # Robust estimate
+    SE = model$se[3],                   # Robust SE
+    CI_lower = model$ci[3,1],           # Robust CI lower
+    CI_upper = model$ci[3,2],           # Robust CI upper
+    p_value = model$pv[3],              # Robust p-value
+    Eff_N_total = sum(model$N_h),       # Total effective N
+    Bandwidth = model$bws[1,1],         # Bandwidth
+    stringsAsFactors = FALSE
+  )
+}
+
+results_list <- lapply(names(models), function(name) {
+  extract_rdd_results(models[[name]], name)
+})
+
+# create the table
+results_table <- do.call(rbind, results_list)
+results_table_formatted <- results_table %>%
+  mutate(
+    Estimate = sprintf("%.4f", Estimate),
+    CI_95 = sprintf("[%.4f, %.4f]", CI_lower, CI_upper),
+    `p-value` = sprintf("%.4f", p_value),
+    `Eff. N` = sprintf("%d", Eff_N_total),
+    `Bandwidth` = sprintf("%.2f", Bandwidth)
+  ) %>%
+  select(Model, Estimate, CI_95, `p-value`, `Eff. N`, `Bandwidth`)
+
+print(results_table_formatted)
+
+# LaTeX visualisation
+stargazer(results_table_formatted, 
+                    summary = FALSE, 
+          rownames = FALSE, 
+          type = "latex",
+          out = "rdd_table.tex")
+
+# 6. RDD VISUALISATION
+
+library(ggplot2)
+library(dplyr)
+
+# visualization 
+p <- ggplot(data, aes(x = z, y = y)) +
+  geom_point(alpha = 0.3, size = 0.8, color = "black") +
+  
+  # Polynomial degree 3 (cubic) on both sides of the cutoff
+  geom_smooth(data = subset(data, z < 0),
+              method = "lm", 
+              formula = y ~ poly(x, 3, raw = TRUE), 
+              se = TRUE, 
+              color = "black", 
+              fill = "gray70",
+              alpha = 0.3,
+              size = 1) +
+  
+  geom_smooth(data = subset(data, z >= 0),
+              method = "lm", 
+              formula = y ~ poly(x, 3, raw = TRUE), 
+              se = TRUE, 
+              color = "black", 
+              fill = "gray70",
+              alpha = 0.3,
+              size = 1) +
+  
+  geom_vline(xintercept = 0, linetype = "dashed", color = "black", size = 0.4) +
+  
+  scale_x_continuous(
+    breaks = seq(floor(min(data$z, na.rm = TRUE)), 
+                 ceiling(max(data$z, na.rm = TRUE)), 
+                 by = 2)
+  ) +
+  
+  labs(
+    x = "Vote Margin (%)",
+    y = "Interpersonal Violence against Women (per 100k)"
+  ) +
+  theme_bw() 
+
+print(p)
+
+# Save the plot
+ggsave("rdd_plot_left.png", p, width = 10, height = 6)
+#ggsave("rdd_plot_female.png", p, width = 10, height = 6)
+#ggsave("rdd_plot_left_male.png", p, width = 10, height = 6)
+#ggsave("rdd_plot_left_female.png", p, width = 10, height = 6)
+```
+
+## plots
+```{r}
+rdd_plot_left
+rdd_plot_female
+rdd_plot_left_male
+```
+
+
+# ASSUMPTIONS CHECK
+
+## Covariates Visualization P-Value
+
+### recode to account for reverse causality
+
+```{r}
+rm(list=ls())
+begin <- Sys.time()
+
+elections1624net <- readRDS("elections1624net.rds")
+violence1625net <- readRDS("violence1625net.rds")
+population <- readRDS("population.rds")
+
+library(dplyr)
+violence1625net <- violence1625net %>% left_join(population, by = "codigo_ibge") %>% 
+  filter(year == 2016 | year == 2019 | year == 2023) %>% 
+  mutate(
+    ipvaw = ifelse(is.na(ipvaw), 0, ipvaw),
+    ipvaw_rate = ipvaw / population * 100000, 
+    year = ifelse(year == 2016, 2016, year + 1)
+    )
+
+remove_accents <- function(x) {
+  x %>%
+    str_to_upper() %>%
+    stri_trans_general(id = "Latin-ASCII")  
+}
+
+library(stringi)
+library(stringr)
+
+elections1624net <- elections1624net %>%
+  mutate(municipality = remove_accents(municipality))
+
+violence1625net <- violence1625net %>%
+  mutate(municipality = remove_accents(municipality))
+
+data_check <- elections1624net %>% 
+  filter(education > 0 & education < 8) %>% 
+  left_join(violence1625net, by = c("municipality", "year")) %>% 
+  mutate(
+    population = log(population), 
+  ) %>% 
+  select(municipality , 
+         year, 
+         lag_ipvaw_rate = ipvaw_rate,
+         margin, 
+         female, 
+         left, 
+         age, 
+         education, 
+         population
+         )
+
+saveRDS(data_check, "data_check.rds")
+
+(Sys.time() - begin)
+```
+
+```{r}
+library(ggplot2)
+library(gridExtra)
+
+data_check <- readRDS("data_check.rds")
+left <- readRDS("left.rds")
+female <- readRDS("female.rds")
+left_male <- readRDS("left_male.rds")
+
+x <- left[, c(3, 7:9)]
+
+# datasets to test
+datasets <- c("left", "female", "left_male")
+
+# Covariates
+vars <- names(x)
+
+# Function to extract label or return variable name
+get_label <- function(df, var) {
+  label <- attr(df[[var]], "label")
+  if (is.null(label) || is.na(label) || label == "") {
+    return(var)  # fallback to variable name
+  } else {
+    return(label)
+  }
+}
+
+# Use the first dataset to create better_names (assuming labels are consistent across datasets)
+better_names <- sapply(vars, function(var) {
+  get_label(left, var)  # using 'left' as reference dataset
+})
+
+plot_list <- list()
+
+# plot the p-values
+for(d in datasets) {
+  data_current <- get(d)
+  balance_p <- rep(NA, length(vars))
+  
+  # Ensure d is a factor (treatment indicator)
+  data_current$d <- as.factor(data_current$d)
+  
+  for(i in seq_along(vars)){
+    # Check if variable exists in current dataset
+    if(!(vars[i] %in% names(data_current))) {
+      balance_p[i] <- NA
+      warning(paste("Variable", vars[i], "not found in dataset", d))
+      next
+    }
+    
+    temp_mod <- lm(
+      as.formula(paste(vars[i], "~ d")),
+      data = data_current[, c(vars[i], "d")]
+    )
+    balance_p[i] <- summary(temp_mod)$coefficients[2, 4]
+  }
+  
+  # Remove NA variables
+  valid_idx <- !is.na(balance_p)
+  df <- data.frame(
+    vars = vars[valid_idx], 
+    balance_p = balance_p[valid_idx], 
+    better_names = better_names[valid_idx]
+  )
+  df$y <- rank(-df$balance_p, ties.method = "first")
+  
+  # extract p-values
+  cat("\n========== Dataset:", d, "==========\n")
+  print(data.frame(Variable = df$better_names, P_value = round(df$balance_p, 4)))
+  
+  # graph
+  p <- ggplot(df, aes(x = balance_p, y = y)) +
+    geom_point(size = 2, color = "darkblue") +
+    scale_x_continuous(expand = c(0,0), limit = c(-0.01, 1.01), 
+                       breaks = c(0.05, 0.1, 0.25, 0.5, 0.75, 1)) +
+    xlab(expression(paste(italic("p"), "-value", sep = ""))) +
+    scale_y_continuous(breaks = df$y, labels = df$better_names) +
+    ylab(NULL) +
+    geom_vline(xintercept = 0.05, lty = 2, color = "red", linewidth = 0.8) +
+    geom_vline(xintercept = 0.10, lty = 2, color = "orange", linewidth = 0.8) +
+    theme_bw() +
+    theme(panel.grid.major.x = element_blank(),
+          panel.grid.minor = element_blank(),
+          panel.grid.major.y = element_line(linewidth = 0.15, linetype = "dashed"))
+  
+  print(p)
+  plot_list[[d]] <- p
+  ggsave(paste0("balance_plot_", d, ".png"), p, width = 10, height = 6)
+}
+```
+
+
+## Covariates Visualization Mean Comparison
+
+```{r}
+library(dplyr)
+library(stargazer)
+
+# Load data
+data_check <- readRDS("data_check.rds")
+left <- readRDS("left.rds")
+female <- readRDS("female.rds")
+left_male <- readRDS("left_male.rds")
+
+x <- left[, c(3, 7:9)]
+
+# Datasets to test
+datasets <- c("left", "female", "left_male")
+
+# Covariates
+vars <- names(x)
+
+# Function to get labels (fallback to variable name)
+get_label <- function(df, var) {
+  label <- attr(df[[var]], "label")
+  if (is.null(label) || is.na(label) || label == "") {
+    return(var)
+  } else {
+    return(label)
+  }
+}
+
+better_names <- sapply(vars, function(var) {
+  get_label(left, var)
+})
+
+balance_results <- list()
+
+# Calculate all statistics
+for (d in datasets) { 
+  data_current <- get(d)
+  
+  # Ensure treatment indicator is numeric 0/1
+  data_current$d <- as.numeric(as.character(data_current$d))
+  
+  balance_table <- data.frame(
+    variable = better_names,
+    control_mean = NA,
+    control_n = NA,
+    treatment_mean = NA,
+    treatment_n = NA,
+    difference = NA,
+    p_value = NA
+  )
+  
+  for (i in seq_along(vars)) {
+    v <- vars[i]
+    
+    # Control group (d == 0)
+    control_vals <- data_current[[v]][data_current$d == 0]
+    treatment_vals <- data_current[[v]][data_current$d == 1]
+    
+    # Means
+    balance_table$control_mean[i] <- mean(control_vals, na.rm = TRUE)
+    balance_table$treatment_mean[i] <- mean(treatment_vals, na.rm = TRUE)
+    
+    # N (non-missing observations)
+    balance_table$control_n[i] <- sum(!is.na(control_vals))
+    balance_table$treatment_n[i] <- sum(!is.na(treatment_vals))
+    
+    # Difference
+    balance_table$difference[i] <- balance_table$treatment_mean[i] - balance_table$control_mean[i]
+    
+    # T-test p-value
+    t_test <- t.test(control_vals, treatment_vals, na.rm = TRUE)
+    balance_table$p_value[i] <- t_test$p.value
+  }
+  
+  # Round for display
+  balance_table$control_mean <- round(balance_table$control_mean, 2)
+  balance_table$treatment_mean <- round(balance_table$treatment_mean, 2)
+  balance_table$difference <- round(balance_table$difference, 2)
+  balance_table$p_value <- round(balance_table$p_value, 4)
+  
+  balance_results[[d]] <- balance_table
+}
+
+# Generate LaTeX tables for each dataset
+for (d in datasets) {
+  balance_table <- balance_results[[d]]
+  
+  # Prepare table for stargazer
+  balance_wide <- balance_table %>%
+    select(
+      variable, 
+      control_mean, 
+      control_n,
+      treatment_mean, 
+      treatment_n,
+      difference,
+      p_value
+    ) %>%
+    rename(
+      " " = variable,
+      "Control Mean" = control_mean,
+      "Control N" = control_n,
+      "Treatment Mean" = treatment_mean,
+      "Treatment N" = treatment_n,
+      "Difference" = difference,
+      "P-value" = p_value
+    )
+  
+  # Export to LaTeX
+  stargazer(balance_wide,
+            type = "latex",
+            title = paste("Balance Test -", d),
+            summary = FALSE,
+            rownames = FALSE,
+            digits = 2,
+            out = paste0("balance_", d, ".tex"))
+}
+```
+
+## Manipulation
+
+```{r}
+data_temp <- readRDS("data.rds") %>% 
+    mutate(
+    d = ifelse(margin > 0, 1, 0), 
+    z = round(margin, 1), 
+    y = round(ipvaw_rate, 1)
+  ) %>% 
+  filter(abs(z) < 10)
+  
+manipulation <- ggplot(data_temp, aes(x = z)) +
+  geom_histogram(binwidth = 1,
+                 color = "black",
+                 fill = "darkgrey") +
+  geom_density(aes(y = ..density.. * nrow(data_temp) * 0.5),
+               color = "darkblue",
+               linewidth = 1) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "red") +
+  scale_y_continuous(
+    name = "Frequency",
+    sec.axis = sec_axis(~ . / (nrow(data_temp) * 0.5),
+                        name = "Density")) +
+  scale_x_continuous(
+    breaks = seq(min(data_temp$z, na.rm = TRUE),
+                 max(data_temp$z, na.rm = TRUE),
+                 by = 1)) +
+  labs(x = "Running variable (margin)") +
+  theme_bw()
+
+manipulation
+ggsave("manipulation.png", manipulation, width = 10, height = 6)
+
+# McCrary Test------------------------------------------------------------------
+
+#install.packages("rddensity")
+library(rddensity)
+
+result <- rddensity(X = data_temp$z, c = 0)
+summary(result)
+```
+
+## Placebo checks
+
+```{r}
+library(rddensity)
+c <- -2
+
+rdd_dens <- rddensity(X=data_temp$z, c=c)
+summary(rdd_dens)
+
+pdf("placebo_min2.pdf")
+placebo_min2 <- rdplotdensity(rdd_dens, data_temp$z)
+dev.off()
+
+c <- +2
+
+rdd_dens <- rddensity(X=data_temp$z, c=c)
+summary(rdd_dens)
+
+pdf("placebo_plus2.pdf")
+placebo_plus2 <-rdplotdensity(rdd_dens, data_temp$z)
+dev.off()
+```
+
+## bandwidth sensitivity check
+```{r}
+library(rdrobust)
+library(ggplot2)
+library(dplyr)
+library(patchwork)
+
+# Load data
+data_left <- readRDS("left.rds")
+data_female <- readRDS("female.rds")
+data_left_male <- readRDS("left_male.rds")
+
+# Function to run sensitivity analysis
+run_sensitivity <- function(data, dataset_name, bandwidths = seq(0.5, 10, by = 0.5)) {
+  
+  sensitivity_results <- data.frame(
+    bandwidth = bandwidths,
+    estimate = NA,
+    ci_lower = NA,
+    ci_upper = NA,
+    p_value = NA,
+    n_left = NA,
+    n_right = NA
+  )
+  
+  for(i in seq_along(bandwidths)) {
+    rd_result <- tryCatch({
+      rdrobust(y = data$ipvaw_rate, 
+               x = data$margin, 
+               c = 0,
+               h = bandwidths[i],
+               kernel = "triangular")
+    }, error = function(e) return(NULL))
+    
+    if(!is.null(rd_result)) {
+      sensitivity_results$estimate[i] <- rd_result$coef[1]
+      sensitivity_results$ci_lower[i] <- rd_result$ci[1,1]
+      sensitivity_results$ci_upper[i] <- rd_result$ci[1,2]
+      sensitivity_results$p_value[i] <- rd_result$pv[1]
+      sensitivity_results$n_left[i] <- rd_result$N_h[1]
+      sensitivity_results$n_right[i] <- rd_result$N_h[2]
+    }
+  }
+  
+  # Add MSE-optimal bandwidth from CCT procedure
+  rd_optimal <- rdrobust(y = data$ipvaw_rate, 
+                         x = data$margin, 
+                         c = 0,
+                         kernel = "triangular")
+  
+  optimal_bw <- rd_optimal$bws[1]  # h for conventional
+  optimal_estimate <- rd_optimal$coef[1]
+  
+  sensitivity_results$optimal_bw <- optimal_bw
+  
+  return(list(results = sensitivity_results, optimal = rd_optimal))
+}
+
+# Run for all three datasets
+bandwidths <- seq(0.5, 15, by = 0.5)
+
+sensitivity_left <- run_sensitivity(data_left, "left", bandwidths)
+sensitivity_female <- run_sensitivity(data_female, "female", bandwidths)
+sensitivity_left_male <- run_sensitivity(data_left_male, "left_male", bandwidths)
+
+# Create plots
+plot_sensitivity <- function(results, title_name, optimal_bw) {
+  
+  df <- results$results
+  
+  p <- ggplot(df, aes(x = bandwidth, y = estimate)) +
+    geom_ribbon(aes(ymin = ci_lower, ymax = ci_upper), alpha = 0.2, fill = "steelblue") +
+    geom_line(color = "steelblue", linewidth = 1) +
+    geom_hline(yintercept = 0, linetype = "dashed", color = "black", alpha = 0.7) +
+    geom_vline(xintercept = optimal_bw, linetype = "dotted", color = "darkblue", linewidth = 0.8) +
+    labs(x = "Bandwidth (percentage points)", 
+         y = "RDD Estimate (IPVAW rate per 100k)",
+         title = title_name) +
+    theme_bw() +
+    theme(plot.title = element_text(hjust = 0.5, face = "bold"),
+          plot.subtitle = element_text(hjust = 0.5, size = 9))
+  
+  return(p)
+}
+
+# Generate plots
+p_left <- plot_sensitivity(sensitivity_left, "Panel A: Left-wing vs Non-left", 
+                           sensitivity_left$optimal$bws[1])
+ggsave("sensitivity_left.pdf", plot = p_left, width = 8, height = 6)
+
+p_female <- plot_sensitivity(sensitivity_female, "Panel B: Female vs Male", 
+                             sensitivity_female$optimal$bws[1])
+ggsave("sensitivity_female.pdf", plot = p_female, width = 8, height = 6)
+
+p_left_male <- plot_sensitivity(sensitivity_left_male, "Panel C: Left Male vs Non-left Female", 
+                                sensitivity_left_male$optimal$bws[1])
+ggsave("sensitivity_left_male.pdf", plot = p_left_male, width = 8, height = 6)
+```
+
+
+
+
+
+

@@ -1,6 +1,6 @@
 /.quarto/
 **/*.quarto_ipynb
-# render by-products (the PDF is kept: projects.html links to it)
+# render by-products (the PDF is kept: the website links to it)
 /*.tex
 /*.log
 /*.aux

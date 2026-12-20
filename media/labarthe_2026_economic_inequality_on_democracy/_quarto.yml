@@ -7,11 +7,14 @@
 #       toc: false
 project:
   type: default
+date-format: 'MMMM YYYY'   # e.g. May 2026
 link-citations: true
 citeproc: false        # done by wordcount/citeproc.lua, to count the citations as printed
 shortcodes:
   - main_files/wordcount/words.lua
 filters:
+  - at: pre-quarto     # appendices numbered A, B, C...; abbreviations always in the last appendix
+    path: main_files/appendix.lua
   - at: pre-quarto     # total word count, printed under the title
     path: main_files/wordcount/citeproc.lua
   - at: pre-quarto

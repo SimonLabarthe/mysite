@@ -2,7 +2,6 @@
 title: 'Economic Inequality and Democratic Backsliding: a Scoping Review'
 author: 'Simon Labarthe'
 date: '2026-02-01'
-date-format: 'MMMM D, YYYY'
 abstract: |
   **Background:** Rising economic inequality and democratic backsliding are two defining trends of the 21st century. While a growing body of research examines their relationship, it remains unclear how economic inequality is conceptualized, measured, and empirically linked to democratic backsliding across the literature.
 

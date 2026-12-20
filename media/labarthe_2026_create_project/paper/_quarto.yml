@@ -1,0 +1,52 @@
+# settings shared by every paper made with create.paper
+# do not edit: create.paper::update_papers() replaces this file with the
+# latest template. to change a setting for one paper only, write it in the
+# YAML of the paper: it wins over this file, e.g.
+#   format:
+#     pdf:
+#       toc: false
+project:
+  type: default
+date-format: 'MMMM YYYY'   # e.g. May 2026
+link-citations: true
+citeproc: false        # done by wordcount/citeproc.lua, to count the citations as printed
+shortcodes:
+  - main_files/wordcount/words.lua
+filters:
+  - at: pre-quarto     # appendices numbered A, B, C...; abbreviations always in the last appendix
+    path: main_files/appendix.lua
+  - at: pre-quarto     # total word count, printed under the title
+    path: main_files/wordcount/citeproc.lua
+  - at: pre-quarto
+    path: main_files/wordcount/wordcount.lua
+  - at: pre-quarto     # words per section, printed in the terminal at every render
+    path: main_files/section-words.lua
+  - main_files/abbreviations.lua   # abbr-list: in the paper become links: hover = full name, click = the table
+  - main_files/landscape.lua       # ::: {.landscape} wide tables on landscape pages, no blank half page before
+format:
+  pdf:                 # look: main_files/header.tex (link colours, margins, fonts, spacing)
+    from: markdown+mark
+    documentclass: article
+    papersize: a4
+    fontsize: 11pt
+    pdf-engine: pdflatex
+    latex-min-runs: 3  # right page numbers in the table of contents
+    number-sections: true
+    toc: true
+    toc-depth: 2
+    fig-pos: htbp
+    default-image-extension: pdf
+    include-in-header: main_files/header.tex
+  docx:                # look: main_files/reference.docx (change its styles in Word)
+    from: markdown+mark
+    reference-doc: main_files/reference.docx
+    number-sections: true
+    toc: false
+    default-image-extension: png   # Word cannot show PDF figures: save yours in both formats
+execute:
+  echo: false          # show results, not code
+  warning: false
+  message: false
+editor:
+  markdown:
+    wrap: sentence     # visual editor: one sentence per line (cleaner diffs)

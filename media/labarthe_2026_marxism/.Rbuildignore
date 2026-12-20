@@ -1,0 +1,17 @@
+^.*\.Rproj$
+^\.Renviron$
+^\.Rprofile$
+^1_raw_data$
+^2_scripts$
+^3_derived_data$
+^4_outputs$
+^5_docs$
+^6_archives$
+^README\.md$
+^LICENSE\.md$
+^STRUCTURE\.md$
+^create_project\.Rmd$
+^create_structure\.R$
+^renv$
+^renv\.lock$
+^\.Rproj\.user$

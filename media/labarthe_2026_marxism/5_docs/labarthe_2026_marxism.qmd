@@ -1,0 +1,571 @@
+---
+title: 'The Material and Ideological Payoffs of Brainrot'
+subtitle: 'Word count: {{< words-body >}} words (excluding abstract, notes, references and appendix)'
+author: 'Simon Labarthe'
+date: '2026-12-01'
+abstract: |
+  Italian brainrot, the absurd AI-generated characters that took over social media in 2025, is often dismissed as worthless content.
+  This essay asks why it has nonetheless become one of the most popular cultural phenomena of its time.
+  Starting from Marx's analysis of the commodity, it first shows that brainrot's exchange-value is not as low as it seems: labour, often unpaid, hides at almost every step of its chain, from the training of GenAI models to creators, platforms, audiences and the merchandise of enclosed characters.
+  It then argues that brainrot also carries a use-value for the bourgeoisie: it produces consent cheaply.
+  Its content naturalises class, gender and racial hierarchies, its form crowds out political attention, and its producers are proletarians themselves.
+  Those who own the models and the platforms could restrict it but choose to promote it.
+lang: en-GB
+bibliography: references.bib
+csl: main_files/apa.csl
+toc: false
+# settings (format, filters, word count): _quarto.yml, kept up to date by
+# create.paper::update_papers(). to change one for this paper only, write it here
+---
+
+# Introduction {#sec-intro}
+
+<!-- [~200 words] -->
+
+@OxfordUniversityPress2024 named "brainrot" its Word of the Year 2024, after usage of the term rose by 230\% in a single year.^[The term goes back to @Thoreau1854. In *Walden*, Thoreau asks: "While England endeavours to cure the potato rot, will not any endeavour to cure the brain-rot---which prevails so much more widely and fatally?"]
+Oxford defines it as the supposed deterioration of a person's mental state caused by overconsuming trivial and unchallenging online content (i.e., *doomscrolling*), and, by extension, that content itself.
+
+Its most visible form is *Italian brainrot*, a universe of absurd characters made with generative AI (GenAI) since January 2025, such as a shark wearing Nike trainers (Tralalero Tralala) or a half-human cappuccino cup in a tutu (Ballerina Cappuccina) [@olivares-delgado_italian_2026].
+Readers unfamiliar with it can see a few extreme examples in @sec-examples of the Appendix.
+Its success is considerable.
+On a newly created YouTube account, a third of the first 500 Shorts recommended are brainrot [@kapwing_ai_2025].
+In October 2025, *Steal a Brainrot*, a Roblox game built on Italian brainrot characters, reached 25.4 million concurrent players, at the time a record for any single video game [@pocketgamer_steal_2025].
+
+For big boomers like me, this is a real puzzle: why would non-educational content generate more buzz than North African lesbian literature? It makes no sense.^[I am 5'9'' and single btw \^\^]
+
+This essay explores why brainrot has become such a popular cultural phenomenon.
+Its contribution is twofold.
+@sec-material shows how versatile the exchange-value of Italian brainrot is, by mapping the many places where labour hides beneath it.
+@sec-ideology explores a less visible use-value: the effect of Italian brainrot on ideologies.
+The final section summarises and discusses the main arguments.
+
+# Exchange-value {#sec-material}
+
+Like @marx_capital_2024, this analysis starts from the commodity, a product of labour made for exchange.
+Every commodity has two factors.
+Its *use-value* is its usefulness, its capacity to satisfy a need.
+It is qualitative: it lies in the concrete properties of the thing and is realised only when the thing is used.
+Its *exchange-value* is quantitative: the proportion in which it exchanges against other commodities.
+The magnitude of value behind it is the socially necessary labour time (SNLT) required to produce the commodity, counted as abstract human labour.
+
+The use-value of brainrot differs from one actor to another. It could be fun for the viewer or an audience for the advertiser for instance.
+This section therefore starts from exchange-value; @sec-spontaneous returns to use-value.
+To measure the exchange-value of brainrot, one must first define what the commodity is.
+Two definitions are possible.
+
+## Brainrot as a video (minimalist definition)
+
+A minimalist definition treats Italian brainrot as nothing more than the video itself.
+A video is produced and posted on social media, where users watch it for free.
+GenAI pushes the labour time per video close to zero, so each video carries almost no value, and producers can only compete on volume.
+
+This fits Marx's account of productivity: as productivity rises, the SNLT needed to produce each item falls, and so does its value [@marx_capital_2024].
+Moreover, production is limited only by material constraints (energy, data centres, hardware), while human attention is finite, so this model leads to overproduction.
+
+This gives a naïve answer to our question: Italian brainrot is popular because it has a use-value (entertaining the user) and is free---which makes sense since it takes almost no labour time to produce.
+
+There is, however, a contradiction.
+If labour were entirely absent from the commodity, the circuit $M - C - M'$, with $M' > M$, would break down.
+For Marx, the increment $\Delta M$ (surplus-value) is precisely produced only by living labour in production [@marx_capital_2024].
+And since competition forces capitalists to reinvest their surplus-value where it will grow, they should avoid an activity that yields none, which is clearly not what happens with brainrot.
+Some value must therefore flow through brainrot, produced by labour somewhere in its chain.
+This rules out the minimalist definition.
+To understand why Italian brainrot is produced (and consumed) in such quantities, a broader definition is needed.
+
+## Brainrot as a chain of commodities (maximalist definition)
+
+The maximalist definition treats brainrot as the centre of a chain with five steps (@fig-channel).
+At each step, either labour is performed.
+The minimalist result still holds for the video itself; the five steps show where the rest of the value comes from.
+
+```{dot}
+//| label: fig-channel
+//| fig-cap: "The brainrot chain: five Steps where labour is performed."
+//| echo: false
+//| fig-height: 0.5
+//| fig-width: 6
+
+digraph dag {
+  rankdir = LR;
+  node [shape = box, style = "rounded", fontsize = 8];
+  edge [arrowsize = 0.3];
+
+  G [label = "GenAI model\n(data, annotation,\ncompute)"];
+  S [label = "Creators\n(prompting,\nchasing virality)"];
+  P [label = "Platform\n(algorithm,\nad sales)"];
+  U [label = "Audience\n(attention,\ndata)"];
+  C [label = "Derived products\n(licences, merch,\ngames)"];
+  {rank = same}
+
+  G -> S -> P -> U -> C;
+}
+```
+
+**Step 1: the model.**
+A GenAI model is far from labour-free.
+It embodies the texts and images it was trained on, produced by millions of unpaid authors, and the work of the annotators and moderators, mostly in the Global South, who label its data [@muldoon_feeding_2024].
+Because one model produces millions of videos, the share of this labour transferred to each video is tiny.
+
+**Step 2: the creators.**
+Living labour appears with the creators who prompt, edit, post and chase virality.
+Many are precarious producers in South and Southeast Asia, trained by online tutorials and paid through platform bonus programmes [@koebler_where_2024].
+They own their phone, but not the model, an interesting feature discussed in @sec-ideology.
+
+**Step 3: the platform.**
+A further form of commodification lies in the active construction of an audience, which is then sold to advertisers [@smythe_communications_1977].
+For Smythe, Western Marxist analyses of mass media missed the main economic function they serve for capital: the commodification of human attention, which has a large use-value for advertisers.
+Brainrot suits this model because it holds attention at almost no cost, and platforms actively promote it [@kapwing_ai_2025].
+
+**Step 4: the audience.**
+This step is the other side of the previous one.
+@fuchs_dallas_2012 argues that users' online activity *is* unpaid work that produces a commodity, data and attention, sold to advertisers, so that users are the exploited workers.
+In other words, the content is not really free.
+
+**Step 5: derived products.**
+Once characters become popular, classical commodity production returns: plush toys, sticker albums, toy figures and games, many made in factories in Guangdong by wage labour [@deseta_material_2026].
+To sell them, someone must own the characters.
+Firms then race to enclose them through trademarks: a French licensing firm claims Tung Tung Sahur, created by an Indonesian user with seven prompts, and sues those who use it without a licence [@brumfiel_battle_2026].
+
+| **Step** | **Who works** |
+|:--|:--|
+| 1 Model | data workers, scraped authors, engineers |
+| 2 Creators | creators |
+| 3 Platform | platform employees |
+| 4 Audience | viewers |
+| 5 Derived products | factory workers, lawyers |
+
+: Where the value of brainrot comes from {#tbl-chain}
+
+@tbl-chain sums up the argument.
+Value is versatile, and labour (sometimes unpaid) is present at almost every step, despite workflows that can automate prompting and posting.
+Brainrot may be only the latest instance of a broader trend: as GenAI spreads, more of what we watch will be made with almost no visible labour, while the labour and the value move upstream to the models and downstream to the products derived from them.
+Nothing suggests this trend will slow down.
+There is, also, one last form of value I would like to discuss: a specific use-value.
+
+# A use-value for the bourgeoisie: the massive production of consent {#sec-ideology}
+
+@sec-material showed that brainrot pays directly: surplus-value is extracted at several stages of its production.
+These material payoffs explain much of its spread, but not why those who control the chain let it grow so far, and even build new feeds for it.
+This section argues that brainrot also has a use-value for the bourgeoisie, perhaps more important than its exchange-value: it shapes the ideas of proletarians in ways that align them with the interests of capital.
+It proposes a simplified picture of society, based on Marx's ideas, to show how brainrot can reinforce the established order and thus make revolution less likely.
+
+## Why the established order holds
+
+For Marx, capitalism divides society into two antagonistic classes: the bourgeoisie, which owns the means of production, and the proletariat, which must sell its labour power to live [@marx_manifesto_nodate].
+The ruling ideas of each epoch are those of its ruling class [@marx_german_1970].
+@gramsci_selections_1971 explains how this rule is maintained in the West: through *hegemony*, a mix of coercion and of consent continuously produced in civil society.
+Because Western societies are protected by the dense "trenches" of civil society (schools, churches, the press, associations), Gramsci argues that power there is not taken by a frontal assault but won through a long *war of position* over culture and common sense.
+What is now called a *culture war* is this struggle seen from the outside: a fight over which ideas count as natural.
+
+@althusser_ideology_1971 establishes the link with institutional politics, arguing that capitalism reproduces itself through the *State Apparatus*.
+It has two components: (i) the *repressive State Apparatus*, which functions by violence, at least ultimately, and includes the government, the administration, the police and the army; and (ii) the *ideological State Apparatuses*, institutions that reproduce the logic of capital outside the enterprise, such as religion, the family, the school and, of course, the media.
+
+In order to justify exploitation, the bourgeoisie must frame inequalities as the outcome of individual choices and talents rather than of class relations. This perspective is then spread through the ideological State Apparatuses, such as the media, which seems to be a winning strategy.
+On social media, poverty is mostly explained by individual responsibility [@muti_acid_nodate]; people in more unequal societies hold *stronger* meritocratic beliefs, and education reinforces them [@liu_does_2026]; and short motivational messages strengthen meritocratic beliefs and lower intentions to act collectively [@vazquez_exposure_2025].
+The endpoint, as @fisher_capitalist_2009 puts it, is *capitalist realism*: it becomes impossible to imagine an alternative to capitalism, and people know things are bad but feel they can do nothing about it.
+Consequently, in normal times consent organises everyday rule, while coercion remains its guarantee in the last instance [@anderson_antinomies_1976].
+
+I reduce this to a choice among three variables: how much the bourgeoisie extracts from workers, how much it spends on coercion, and how much consent it produces.
+The more consent is produced, the more extraction can be sustained with less coercion.
+@sec-appendix presents a small formal model of this trade-off and shows that when consent becomes cheaper, extraction rises and coercion falls.
+
+From here, I argue that brainrot might not have been as popular in absence of ideological use-value for the bourgeoisie.
+This claim requires two necessary conditions.
+First, brainrot must be compatible with capitalist hegemony, even where it appears spontaneously (@sec-spontaneous).
+Second, those who control its production must be able to restrict it, and choose not to (@sec-active).
+
+## A spontaneous but compatible culture {#sec-spontaneous}
+
+Starting from a structural reading, ideology reproduces capitalism without anyone deciding it (#metaphysics) [@althusser_ideology_1971; @poulantzas_problem_1969].
+The bourgeoisie took no active part in inventing Italian brainrot: it was created, shared and reused spontaneously on social media.
+Tung Tung Sahur, for example, was made by an Indonesian user in about fifteen minutes [@brumfiel_battle_2026].
+Yet this spontaneous culture fits capitalist hegemony in three ways.
+
+**Its content.**
+In a race for volume, creators accept the model's default output, and these defaults are not neutral.
+Language models encode the worldview of the populations over-represented in their training data [@bender_dangers_2021], and image generators reproduce gender, racial and national stereotypes even from neutral prompts [@bianchi_easily_2023].
+@yang_structural_2026 calls this "epistemic enclosure", the private monopolisation of knowledge, data and compute produces massive bias towards the bourgeois, western and masculine views.
+Here are some examples.
+
+*Men are worth what they earn.*
+In the AI "fruit dramas" that followed Italian brainrot, one of the first viral videos shows a strawberry cheating on her strawberry husband with her boss, an eggplant, and giving birth to an eggplant baby [@riccio_scrolling_2026].
+The man who loses is the one without any buzz; the rival who wins is the one with money and power.
+The moral of the story is that a man's worth is determined by his position in the work and wealth hierarchy.
+
+*Women are self-interested, and violence against them is a consequence of this.*
+Women characters are written as calculating: AI videos list what so-called "gold-digging" girls will do for money [@afp_fueling_2025], and Ballerina Cappuccina, the wife of Cappuccino Assassino, is shown cheating on him with Tung Tung Tung Sahur in a video viewed over 1.2 million times [@knowyourmeme_cappuccino_2025].
+Fruit dramas, viewed hundreds of millions of times, routinely build their plots around affairs and the sexual assault of women characters [@shafiabady_unethical_2026].
+
+*Racism is a joke.*
+The original audio of Bombardiro Crocodilo, one of the founding characters, mocks the deaths of children in Gaza, and that of Tralalero Tralala contains blasphemous insults [@smith_italian_2025]; observers have pointed to Islamophobic undertones running through the trend [@dailydot_ballerina_2025].
+Fruit dramas, too, are built on racist attitudes alongside their sexism [@shafiabady_unethical_2026].
+
+**Its form.**
+Even when brainrot says nothing, it does ideological work.
+Its content is decoupled from communicative value and serves to modulate attention at scale [@kendall_brainrot_2026]; like other messages in communicative capitalism, it circulates without calling for any response, which empties politics of its object [@dean_communicative_2005].
+Time spent scrolling has a high opportunity cost: it is time not spent organising the socialist revolution (which is obviously sad).
+This is particularly concerning because the audience is mostly children and teenagers, aka the future labour force [@pew_teens_2025].
+
+**Its producers.**
+For Gramsci, each class needs organic intellectuals to turn its worldview into common sense.
+Here, the work is done by proletarians themselves, on their own time and with their own tools (at least the device used for the prompt).
+Because the tools look free and open to all, creators attribute success to their own effort [@liang_content_2025], and such meritocratic beliefs lower intentions to act collectively [@vazquez_exposure_2025].
+A recurring argument is that anyone can create brainrot content and monetise it using GenAI, so those who are less fortunate do not deserve to be compensated for their situation.
+
+One could argue that this compatibility with the established order is, let's say, an unhappy accident.
+However, I believe some actors in the bourgeoisie have agency and have behaved strategically to secure their future material gains.
+This is the second condition: some bourgeois could have stopped brainrot, but chose not to.
+
+## The active side: what the owners let through {#sec-active}
+
+On the second condition, I think the bourgeoisie is well aware of the opportunities it finds, and decides strategically how to regulate them to secure future material payoffs.
+Like @miliband_state_1969, I assume that dominant groups know they dominate and make rational decisions to preserve the rules that made them dominant: capitalism, but also patriarchy and colonialism.
+Althusser himself supports this claim: "Given the fact that the 'ruling class' in principle holds State power and therefore has at its disposal the (Repressive) State Apparatus, we can accept the fact that this same ruling class is active in the Ideological State Apparatuses" [@althusser_ideology_1971, p. 81].
+
+The training of the models shows the same selectivity.
+OpenAI's own system card for Sora acknowledged that the model produces biased representations, but argued that overcorrecting could be just as harmful [@openai_sora_2024].
+The model was released anyway, and a few months later an audit of 250 generated videos found that it reproduced sexist, racist and ableist stereotypes, for instance never showing a woman when asked for a pilot [@wired_sora_2025].
+The bias was known, measured, and judged acceptable.
+
+The platforms follow the same logic.
+When Elon Musk bought Twitter in October 2022, he announced that "the bird is freed" and loosened content moderation.
+The weekly rate of hate speech then rose by about 50% and stayed there until at least May 2023, while likes on hateful posts doubled [@hickey_x_2025].
+Rather than act on this evidence, Musk disputed it and sued the Center for Countering Digital Hate, which had documented the rise; a federal judge dismissed the suit as an attempt to punish the researchers for their speech [@npr_musk_2024].
+
+In 2024, Meta stopped recommending political content by default on Instagram and Threads, defining it broadly as content likely to mention governments, elections or social topics [@meta_political_2024].
+Brainrot faces no equivalent limit: it is served by default to new users [@kapwing_ai_2025].
+The owners even promote it actively.
+In September 2025, Meta launched Vibes, a feed made entirely of AI-generated videos, announced by Mark Zuckerberg himself [@meta_vibes_2025]; days later, OpenAI launched Sora, a TikTok-style app for sharing AI videos [@techcrunch_sora_2025].
+
+Limiting politics while promoting AI video is what a bourgeoisie that values consent over voice would do.
+Admittedly, this evidence cannot by itself separate the two payoffs: engagement profits alone would predict the same promotion of AI video, and Meta's limit on political content can also be read as a way to avoid regulators and bad press.
+I just think that, at equivalent levels of business opportunity, those aligned with the established order have a better chance of succeeding.
+@sec-appendix shows why: restricting brainrot would raise the cost of consent and lower the bourgeoisie's payoff.
+
+# Conclusion 
+
+This essay asked why Italian brainrot, which is considered worthless by many of its own consumers, has become more popular under capitalism than anything else that could be considered more useful, such as non-Western critical feminist literature.
+It answered along two axes.
+First, brainrot generates exchange-value at almost every step of its chain: labour congealed in the models, precarious creators, an audience sold to advertisers, and factory workers producing the merchandise of characters enclosed through trademarks.
+Second, it has a use-value for the bourgeoisie: it reproduces the established order (capitalism, patriarchy and colonialism) cheaply, through content produced by the dominated themselves, while those who control the platforms restrict political content and promote AI video.
+While critical thinking tries to challenge that order; brainrot tends to naturalise it.
+
+In this essay, I may have been a bit rude on Italian brainrot, but this is only because I am concerned about the values it instils in young people. 
+It is difficult to measure the proportion of extreme violence described in the previous section within the ensemble, it may be not representative.
+I do understand that it is a genuine source of enjoyment for many of us.
+The absurdity is very entertaining, and the numerous characters with which you can identify generate broad engagement within a large community.
+I also appreciate that the characters are Creative Commons (when not enclosed, as we saw), which allows everyone to contribute to the evolution of the characters and their adventures, which evolve into complex and coherent stories, making them comparable to myths.
+I would argue that this universe could only benefit from democratic control over every stage of production.
+
+Collective problems require collective reactions that are coordinated in order to challenge cultural hegemony. 
+In Gramsci's terms, a *counter-hegemony* needs its own culture and its own channels.
+From data collection to model training and content creation, @chan_reclaiming_2023 have argued for a public data trust where a collective control of training data would avoid discriminatory biases, and return part of the digital commons to the public.
+Then, we should share the new creations on our own media platforms to contest those aligned with the established order. 
+This strategy was recently employed successfully by Serbian student protesters in 2024–2025 for instance [@dzunic_regenerating_2026].
+Consequently, the absurd can be reappropriated: perhaps one day fictitious characters will carry a different message---maybe, we will see, a Marxist one :)
+
+# Use of AI {.unnumbered}
+
+Generative AI tools were used at several stages of this essay, as listed below.
+
+| Task | Tool | How the output was checked |
+|:--|:--|:--|
+| Finding references | Claude `opus 5.5`, Perplexity | Bibliographic details under `.bib` format|
+| Proofreading the English | Claude `opus 5.5` | Changes accepted one by one |
+| Code for the figures (`TikZ`, `Graphviz`, `pgfplots`) | Claude `opus 5.5` | Figures checked in the rendered PDF |
+| Correcting the proof in appendix section | Claude `opus 5.5` | Every passage revised and checked by me |
+
+: The different usages and models {#tbl-ai}
+
+The research question, the thesis and the core idea of the formal model are my own.
+I take full responsibility for the content, including any remaining errors.
+
+**Acknowledgement.** Zhang et al. for sharing so many good reels with me. *Conflict of interest:* The author currently reports far too many hours of doomscrolling.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< pagebreak >}}
+
+# Appendices {.unnumbered}
+
+<!-- from here on, sections are numbered A, B, C... -->
+```{=latex}
+\appendix
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+```
+
+::: {#appendix-count}
+
+# Extreme cases of violence within brainrot {#sec-examples}
+
+```{r}
+#| label: fig-brainrot
+#| echo: false
+#| fig-cap: "Some violence schemas in Italian brainrot."
+#| fig-subcap:
+#|   - "Jobless as lazy drug addict"
+#|   - "Intimate partner violence"
+#|   - "Doctor assigns skin colour using paint"
+#|   - "Crocodile plane bombing children in Gaza"
+#| layout-ncol: 2
+#| out-width: "80%"
+#| fig-pos: "H"
+library(magick)
+
+src <- c("jobless_addict.jpeg", "gros_v.png", "raciste.jpeg", "bombardino.jpg")
+dir.create("../4_outputs/figures/cropped", showWarnings = FALSE)
+
+out <- vapply(src, function(f) {
+  dest <- file.path("../4_outputs/figures/cropped", sub("\\.[a-z]+$", ".png", f))
+  image_read(file.path("../4_outputs/figures", f)) |>
+    image_resize("800x600^") |>                       # fill at least 800x600
+    image_crop("800x600", gravity = "center") |>      # cut to exactly 4:3
+    image_write(dest)
+  dest
+}, character(1))
+
+knitr::include_graphics(out)
+```
+
+{{< pagebreak >}}
+
+#  Formal demonstration using game theory (bonus) {#sec-appendix}
+
+## Statement of the problem
+
+The model is inspired by a game theory class I have followed this semester, but adapted to Marx's framework. 
+It formalises the argument of @sec-ideology.
+
+**Problem.** *how to explain the rate of exploitation?*; and *how does brainrot affect the equilibria?*
+The rate of exploitation is understood as the ratio between the surplus labour and the necessary labour.
+The proletariat should oppose any increase in surplus labour, and the bourgeoisie any decrease.
+
+**Mechanism.** 
+In order to achieve an acceptable rate of exploitation for proletarians, the bourgeoisie must produce coercion and consent for a given cost. 
+
+**Veto Players.**
+Society $S=\{B,P\}$ has two veto players, the bourgeoisie $B$ and the proletariat $P$.
+$B$ is the *agenda setter*, it proposes a new rate of exploitation $x$ that Proletarians decide to accept or reject.
+
+**Policy space.** 
+The rate of exploitation is represented over a one-dimensional policy space $X = [0,1]$ where 0 is the absence of surplus labour, while 1 is the theoretically maximal achievable level under the constraint of the worker's subsistence.
+There is some status quo rate $x_{sq} \in X$.
+
+The status quo rate of exploitation $x_{sq}$ can only be changed to another rate $x \in X$ if both players (weakly) benefit from doing so.
+
+::: {#fig-space}
+
+```{=latex}
+\pline{
+  \cand{0}{$x_{P}$}
+  \cand{0.5}{$x_{sq}$}
+  \cand{1}{$x_B$}
+}
+```
+
+Policy space with ideal policies and status quo.
+
+:::
+
+Intuition: proletarians desire no exploitation at all, while the bourgeoisie want the opposite.
+
+**Actions and timing.**
+The game is simultaneous, with perfect information:
+(1) the bourgeoisie sets the rules of society, choosing a new proposed rate of exploitation $x \in [0,1]$, coercion $C \geq 0$ (police, courts, the threat of dismissal) and consent $I \geq 0$ (ideological work);
+(2) proletarians accept/reject this new rate;
+(3) the policy is implemented and $x$ becomes the new status quo $x_{sq}$.
+The bourgeoisie anticipates step (2) when it chooses in step (1).
+
+**Payoffs.** 
+Players are policy-motivated, they maximise their expected policy utility.
+
+Besides the proposal $x$, $B$ chooses:
+
+- *coercion* $C\ge 0$ (police, courts, the threat of dismissal): rejecting the proposal costs $P$ an extra $C$. Coercion also includes what Marx calls the compulsion of economic relations [@marx_capital_2024]: workers who reject must still sell their labour power to live;
+- *consent* $I\in[0,1]$ (ideological work): $P$'s *perceived* ideal point becomes $\tilde x = x_P + I = I$. Their objective interest is still $x_P=0$; ideology changes only what they believe is fair.
+
+$B$ pays $c_C$ per unit of coercion and $c_I$ per unit of consent.
+
+The two players $B$ and $P$ have single-peaked preferences over $X$.
+We assume linear (Euclidean) utilities such that:
+$$
+U_B = -(1-x) - c_C\,C - c_I\,I,
+\qquad
+U_P = \begin{cases} -|x-\tilde x| & \text{if } P \text{ accepts}\\ -|x_{sq}-\tilde x| - C & \text{if } P \text{ rejects}\end{cases}
+$$
+
+Ties are broken in favour of acceptance. 
+
+**Policy outcome.**
+The rate of exploitation changes only if the change is mutually beneficial.
+We call the set of policies that both players *strictly* prefer to $x_{sq}$ the *winset* of $x_{sq}$, denoted $W(x_{sq})$.
+Policy change is impossible when no such policy exists, that is, when the winset is empty:
+$$
+W(x_{sq}) = \emptyset
+$$
+
+We solve by backward induction (subgame perfect equilibrium, SPE).
+
+## Solving the rate of exploitation problem
+
+**Equilibrium.** Equilibrium requires that players make choices that are optimal given all the information that they have AND anticipating that players with later decisions will also make optimal decisions given the information that those players have. 
+In our model: 
+
+- Player $P$ should accept a proposal $x$ only if it provides a (weakly) higher utility than the status quo.
+- Player $B$ should anticipate $P$'s optimal behaviour (as above) for every possible proposal $x$.
+- Player $B$ should then propose their most-preferred policy among those that $P$ is willing to accept or propose no policy.
+
+**Step 1: benchmark without coercion or consent ($C=I=0$).**
+$P$ accepts $x$ iff $x \le x_{sq}$. $B$ wants $x$ as high as possible, so it proposes $x^*=x_{sq}$.
+No proposal makes both players strictly better off: $W(x_{sq}) = \emptyset$.
+
+::: {#fig-benchmark}
+
+```{=latex}
+\pline{
+  \cand{0}{$x_P$}
+  \cand{0.5}{$x_{sq}$}
+  \cand{1}{$x_B$}
+  \shr{0}{0.5}{accepted by $P$}
+  \shr{0.5}{1}{preferred by $B$}
+}
+```
+
+Without coercion or consent, $B$ cannot propose a higher rate that $P$ accepts.
+
+:::
+
+> **Proposition 1 (gridlock).** Without coercion or consent, the rate of exploitation is frozen at $x_{sq}$.
+
+**Step 2: coercion only ($C>0, I=0$).** 
+Rejecting now costs $P$ an extra $C$, so $P$ accepts $x$ iff $x \le x_{sq} + C$.
+$B$ proposes $x^* = x_{sq} + C$. Each unit of coercion buys one unit of extraction.
+Reaching $x^*=1$ requires $C = 1 - x_{sq}$, at cost $c_C(1-x_{sq})$.
+
+::: {#fig-coercion}
+
+```{=latex}
+\pline{
+  \cand{0}{$x_P$}
+  \cand{0.5}{$x_{sq}$}
+  \cand{0.8}{$x_{sq}+C$}
+  \cand{1}{$x_B$}
+  \shr{0}{0.8}{accepted by $P$}
+}
+```
+
+Coercion pushes the acceptance frontier by exactly $C$.
+
+:::
+
+**Step 3: consent only ($C=0$, $I>0$).**
+$P$'s perceived ideal point becomes $\tilde{x} = x_P + I = I$.
+$P$ accepts any $x$ at least as close to $\tilde{x}$ as $x_{sq}$ is:
+$$
+x \in \big[\tilde{x} - |x_{sq}-\tilde{x}|,\; \tilde{x} + |x_{sq}-\tilde{x}|\big].
+$$
+
+*Case 1: $\tilde{x} \le x_{sq}$.* The accepted set is $[2\tilde{x}-x_{sq},\, x_{sq}]$, which lies entirely below the status quo. $B$ still proposes $x^*=x_{sq}$.
+
+::: {#fig-case1}
+
+```{=latex}
+\pline{
+  \cand{0}{$x_P$}
+  \cand[gray]{0.3}{$\tilde{x}$}
+  \cand{0.5}{$x_{sq}$}
+  \cand{1}{$x_B$}
+  \shr{0.1}{0.5}{accepted by $P$}
+}
+```
+
+Too little consent: workers do not yet find the current exploitation fair, and $B$ gains nothing.
+
+:::
+
+*Case 2: $\tilde{x} > x_{sq}$.* The accepted set is $[x_{sq},\, 2\tilde{x}-x_{sq}]$, and $W(x_{sq})$ is no longer empty. $B$ proposes $x^* = 2\tilde{x} - x_{sq}$.
+
+::: {#fig-case2}
+
+```{=latex}
+\pline{
+  \cand{0}{$x_P$}
+  \cand{0.5}{$x_{sq}$}
+  \cand[gray]{0.7}{$\tilde{x}$}
+  \cand{0.9}{$2\tilde{x}-x_{sq}$}
+  \cand{1}{$x_B$}
+  \shr{0.5}{0.9}{accepted by $P$}
+}
+```
+
+Enough consent: the status quo is mirrored around $\tilde{x}$, and $B$ proposes $2\tilde{x}-x_{sq}$.
+
+:::
+
+> **Proposition 2 (consent pays double).** Consent buys nothing until $\tilde{x}$ passes $x_{sq}$. After that, each unit of consent buys *two* units of extraction, while each unit of coercion buys only one.
+
+The exact factor of two comes from the assumption that utility falls symmetrically with distance on each side of the ideal point; other preferences would give another number.
+What survives any specification is the shape: consent is useless below a threshold, then cheaper than coercion.
+
+Reaching $x^*=1$ requires $2I - x_{sq} = 1$, that is $I = \frac{1+x_{sq}}{2}$, at cost $c_I\,\frac{1+x_{sq}}{2}$.
+
+**Step 4: $B$'s choice.**
+All payoffs and costs are linear, so $B$ either goes all the way to $x=1$ with one instrument or does nothing. Mixing never does strictly better, because the cheaper instrument can always replace the other at a constant rate.
+That leaves three candidates:
+
+| Strategy | $C^*$ | $I^*$ | $x^*$ | $U_B$ |
+|:--|:--|:--|:--|:--|
+| Status quo | $0$ | $0$ | $x_{sq}$ | $-(1-x_{sq})$ |
+| Coercion | $1-x_{sq}$ | $0$ | $1$ | $-c_C(1-x_{sq})$ |
+| Consent | $0$ | $\frac{1+x_{sq}}{2}$ | $1$ | $-c_I\,\frac{1+x_{sq}}{2}$ |
+
+: The three candidate equilibria {#tbl-spe}
+
+Let $k \equiv \frac{2(1-x_{sq})}{1+x_{sq}}$. Comparing the payoffs in @tbl-spe:
+
+> **Proposition 3 (SPE).**
+> (i) $B$ governs by **consent** iff $c_I < k\cdot\min\{1, c_C\}$;
+> (ii) otherwise by **coercion** iff $c_C<1$;
+> (iii) otherwise the **status quo** holds.
+> On the equilibrium path, $P$ accepts.
+
+## Brainrot as parameter shifts
+
+::: {#fig-regimes fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=4.5cm, y=4.5cm, font=\small]
+  \fill[red!12]   (0,0) -- (1,0.667) -- (1,1.2) -- (0,1.2) -- cycle;
+  \fill[blue!12]  (0,0) -- (1,0.667) -- (2,0.667) -- (2,0) -- cycle;
+  \fill[black!8]  (1,0.667) -- (2,0.667) -- (2,1.2) -- (1,1.2) -- cycle;
+  \draw[thick] (0,0) -- (1,0.667) -- (2,0.667);
+  \draw[thick] (1,0.667) -- (1,1.2);
+  \draw[->] (0,0) -- (2.1,0) node[right] {$c_C$};
+  \draw[->] (0,0) -- (0,1.3) node[above] {$c_I$};
+  \draw (1,0.03) -- (1,-0.03) node[below] {$1$};
+  \draw (0.03,0.667) -- (-0.03,0.667) node[left] {$k = 2/3$};
+  \node at (0.3,1.1)   {coercion};
+  \node at (1.5,0.3)   {consent};
+  \node at (1.5,0.95)  {status quo};
+  \draw[-{Stealth[length=2.5mm]}, thick, black!60] (0.6,1.05) -- (0.6,0.15)
+    node[pos=0.3, left, font=\footnotesize] {brainrot: $c_I \downarrow$};
+\end{tikzpicture}
+```
+
+Equilibrium regimes for $x_{sq}=0.5$, so $k=2/3$. Brainrot lowers the cost of consent and moves the bourgeoisie from coercion to consent.
+
+:::
+
+1. **GenAI automation.** The labour time per video tends to zero, so $c_I \downarrow$.
+2. **Self-produced ideology.** Precarious creators bear the production costs: the bourgeoisie does not even pay its organic intellectuals, so $c_I \downarrow$.
+3. **Biased defaults.** Default prompts return the model's most probable, stereotyped output, so each video moves $\tilde x$ further. This lowers the cost per *effective* unit of consent: $c_I \downarrow$.
+4. **Spontaneous consent.** Brainrot that appears spontaneously (@sec-spontaneous) gives workers an initial stock of consent $I_0$ at no cost to $B$, who then only has to buy $\frac{1+x_{sq}}{2} - I_0$. If $I_0 \ge x_{sq}$, the threshold of Proposition 2 has already been crossed for free. As new content is used to feed the future model's output, this creates a virtuous cycle with mechanism 3.
+
+Mechanisms 1–3 lower $c_I$; mechanism 4 lowers the consent $B$ still has to buy.
+Each one pushes society towards the consent region of @fig-regimes.
+The reverse also holds: restricting brainrot would raise $c_I$ and lower $U_B$, which is why the owners in @sec-active have no interest in doing so.
+
+:::

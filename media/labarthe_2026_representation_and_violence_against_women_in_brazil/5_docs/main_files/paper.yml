@@ -1,0 +1,6 @@
+# read by create.paper::update_papers(): keeps this paper on the latest template
+# yours: auto_update (false = leave it alone), site_pdf (its name on the website)
+paper: labarthe_2026_representation_and_violence_against_women_in_brazil.qmd
+auto_update: true
+template_version: 0.1.0
+template_hash: f24e1e9663d9c9915715b90265fd9d59

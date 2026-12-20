@@ -1,0 +1,11 @@
+Package: marxism
+Title: one line, title case, no trailing period
+Version: 0.0.1
+Authors@R: 
+    person("Simon", "Labarthe", , "simon.labarthe@outlook.com", role = c("aut", "cre"))
+Description: one paragraph, wrapped at 80 characters, ending with a
+    period. say what the package does, not how.
+License: MIT + file LICENSE
+Config/roxygen2/version: 8.1.1
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)

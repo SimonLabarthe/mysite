@@ -29,15 +29,16 @@ html {
 :root {
     /*--- colors ---*/
     --color-black: #111111;
-    --color-green: #0c5e03;
-    --color-green-dark: #094f01;
-    --color-green-light: #0a6313;
+    /* no colours: the old "green" accents are black and greys (names kept for the rules below) */
+    --color-green: #111111;
+    --color-green-dark: #000000;
+    --color-green-light: #333333;
     --color-grey: #918e82;
     --color-grey-dark: #555555;
     --color-grey-light: #e0e0e0;
     --color-wh: #ffffff;
     --color-wh-alt: #f4f4f4;
-    --color-yellow: #e1a500;
+    --color-yellow: #9a9a9a;   /* "ongoing" accent, grey */
 
     /*--- font families ---*/
     --font-display: 'Playfair Display', Georgia, serif;
@@ -70,6 +71,10 @@ html {
    Everything that used the green (active nav, links, "finished" borders) follows.
    Uncomment the whole block to activate. Speed: change 90s. */
 
+/* COLOUR CYCLE: switched off, the site is black and white.
+   to bring it back, remove the comment markers around this block
+   (and the random start in js/main.js).
+
 @property --hue {
     syntax: '<number>';
     inherits: true;
@@ -91,6 +96,7 @@ html {
 @media (prefers-reduced-motion: reduce) {
     :root { animation: none; }
 }
+*/
 
 /* [CHANGE 4 – fallback] RANDOM COLOUR ON EACH RELOAD (no animation)
    Use this instead of the block above, together with the matching JS in main.js.
@@ -159,6 +165,10 @@ a {
     color: var(--color-green-light);
     text-decoration: none;
     transition: color var(--transition);
+}
+
+.bio-text a, .project-content a {
+    text-decoration: underline;               /* no colour any more: links in text are underlined */
 }
 
 a:hover {
@@ -581,8 +591,13 @@ footer {
 
 /* body.dark is added by JS when the toggle is clicked */
 body.dark {
-    --color-black: #f0f0f0;                    /* text becomes near-white */
-    --color-grey: #333333;
+    --color-black: #f5f5f5;                    /* titles become near-white */
+    --color-grey: #5a5a5a;                     /* borders */
+    --color-grey-dark: #d6d6d6;                /* body text: light grey, clearly readable on dark */
+    --color-grey-light: #3a3a3a;               /* thin lines, code background */
+    --color-green: #ffffff;                    /* accents (active nav, "finished" border) */
+    --color-green-dark: #ffffff;
+    --color-green-light: #e6e6e6;              /* links */
     --color-wh: #121212;                       /* page background becomes near-black */
     --color-wh-alt: #1e1e1e;                   /* cards become dark grey */
 }
@@ -595,8 +610,9 @@ body.dark {
     width: 48px;
     height: 48px;
     border-radius: 50%;                        /* circular button */
-    border: 1px solid var(--color-border);     /* note: --color-border is not defined (no visible border) */
-    background-color: var(--color-wh-alt);
+    border: none;
+    padding: 0;
+    background-color: #ffffff;                 /* same as the light icon's background: no visible square */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -610,14 +626,20 @@ body.dark {
 }
 
 #toggleIcon {
-    width: 22px;
-    height: 22px;
-    object-fit: contain;
+    width: 100%;                               /* the picture fills the whole circle */
+    height: 100%;
+    object-fit: cover;
+}
+
+/* dark mode: black button, like the dark icon's background */
+body.dark .mode-toggle {
+    background-color: #000000;
+    box-shadow: 0 0 0 1px #444444;             /* thin ring so the circle stays visible on the dark page */
 }
 
 /*--- dark-mode overrides for the "…" indicator ---*/
 body.dark .project-content.collapsible:not(.expanded)::before {
-    color: var(--color-wh);
+    color: var(--color-grey-dark);
     background: var(--color-wh-alt);           /* keeps the mask over the line consistent */
 }
 
@@ -632,8 +654,8 @@ body.dark .card-actions {
 
 /*--- dark-mode versions of inline code ---*/
 body.dark code.func {
-    background-color: rgba(10, 99, 19, 0.25);
-    color: #7dd87d;
+    background-color: #2c2c2c;
+    color: #f0f0f0;
 }
 body.dark code.latex {
     color: #e8e8e8;

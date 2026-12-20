@@ -1,0 +1,9 @@
+/.quarto/
+**/*.quarto_ipynb
+# render by-products (the PDF is kept: the website links to it)
+/*.tex
+/*.log
+/*.aux
+/*.upa
+/*.upb
+/labarthe_2026_marxism_files/

@@ -1,0 +1,282 @@
+---
+title: 'How to explain the rate of exploitation?'
+subtitle: 'Word count: {{< words-body >}} words (excluding abstract, notes, references and appendix)'
+author: 'Simon Labarthe'
+date: today
+date-format: 'MMMM YYYY'
+lang: en-GB
+bibliography: references.bib 
+csl: apa.csl
+link-citations: true
+format:
+  wordcount-pdf:
+    documentclass: article
+    papersize: a4
+    fontsize: 11pt
+    geometry: [top=3cm, bottom=3cm, left=3cm, right=3cm]
+    pdf-engine: pdflatex
+    filters:   
+      - at: pre-quarto
+        path: section-words.lua
+    toc: false
+    number-sections: true
+    colorlinks: true
+    linkcolor: 'blue!60!green'
+    citecolor: 'blue!60!green'
+    urlcolor: 'blue!60!green'
+    fig-pos: htbp
+    include-in-header:
+      - header.tex
+      - text: |
+          \usepackage{setspace}
+          \onehalfspacing
+          \usepackage{amssymb}
+          \usepackage{float}
+          \usepackage{tikz}
+          \usetikzlibrary{arrows.meta}
+          \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+          \usetikzlibrary{decorations.pathreplacing,arrows.meta}
+          \usepackage{amsmath,amssymb}
+          \usepackage{pgfplots}
+          \pgfplotsset{compat=1.18}
+          \newcommand{\pline}[1]{\par\smallskip\begin{center}\begin{tikzpicture}[x=11cm,y=1cm,font=\small]
+            \draw[thick] (0,0) -- (1,0);
+            \draw (0,0.12) -- (0,-0.12) node[below] {$0$};
+            \draw (1,0.12) -- (1,-0.12) node[below] {$1$};
+            #1
+          \end{tikzpicture}\end{center}\par\smallskip}
+          \newcommand{\cand}[3][black]{\fill[#1] (#2,0) circle (2.2pt); \node[above,#1] at (#2,0.08) {#3};}
+          \newcommand{\tck}[2]{\draw (#1,0.12) -- (#1,-0.12) node[below] {#2};}
+          \newcommand{\shr}[3]{\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (#1,-0.55) -- (#2,-0.55) node[midway,below=3pt] {#3};}
+          \newcommand{\dev}[3]{\draw[-{Stealth},thick,gray] (#1,0.55) to[bend left=25] node[midway,above] {#3} (#2,0.55);}
+execute:
+  echo: false
+  warning: false
+  message: false
+editor:
+  markdown:
+    wrap: sentence
+---
+
+# Statement of the problem
+
+**Problem.** *how to explain the rate of exploitation?*; and *how does brainrot affect the equilibria?*
+The rate of exploitation is understood as the ratio between the surplus labour and the necessary labour.
+The proletariat should oppose any increase in surplus labour, and the bourgeoisie any decrease.
+
+**Mechanism.** 
+In order to achieve an acceptable rate of exploitation for proletarians, the bourgeoisie must produce coercion and consent for a given cost. 
+
+**Veto Players.**
+Society $S=\{B,P\}$ has two veto players, the bourgeoisie $B$ and the proletariat $P$.
+$B$ is the *agenda setter*, it proposes a new rate of exploitation $x$ that Proletarians decide to accept or reject.
+
+**Policy space.** 
+The rate of exploitation is represented over a one-dimensional policy space $X = [0,1]$ where 0 is the absence of surplus labour, while 1 is the theoretically maximal achievable level under the constraint of the worker's subsistence.
+There is some status quo rate $x_{sq} \in X$.
+
+The status quo rate of exploitation $x_{sq}$ can only be changed to another rate $x \in X$ if both players (weakly) benefit from doing so.
+
+::: {#fig-space}
+
+```{=latex}
+\pline{
+  \cand{0}{$x_{P}$}
+  \cand{0.5}{$x_{sq}$}
+  \cand{1}{$x_B$}
+}
+```
+
+Policy space with ideal policies and status quo.
+
+:::
+
+Intuition: proletarians desire no exploitation at all, while the bourgeoisie want the opposite.
+
+**Actions and timing.**
+The game is sequential, with perfect information:
+(1) the bourgeoisie sets the rules of society, choosing a new proposed rate of exploitation $x \in [0,1]$, coercion $C \geq 0$ (police, courts, the threat of dismissal) and consent $I \geq 0$ (ideological work);
+(2) proletarians accept/reject this new rate;
+(3) the policy is implemented and $x$ becomes the new status quo $x_{sq}$.
+The bourgeoisie anticipates step (2) when it chooses in step (1).
+
+**Payoffs.** 
+Players are policy-motivated, they maximise their expected policy utility.
+
+Besides the proposal $x$, $B$ chooses:
+
+- *coercion* $C\ge 0$ (police, courts, the threat of dismissal): rejecting the proposal costs $P$ an extra $C$. Coercion also includes what Marx calls the compulsion of economic relations [@marx_capital_2024]: workers who reject must still sell their labour power to live;
+- *consent* $I\in[0,1]$ (ideological work): $P$'s *perceived* ideal point becomes $\tilde x = x_P + I = I$. Their objective interest is still $x_P=0$; ideology changes only what they believe is fair.
+
+$B$ pays $c_C$ per unit of coercion and $c_I$ per unit of consent.
+
+The two players $B$ and $P$ have single-peaked preferences over $X$.
+We assume linear (Euclidean) utilities such that:
+$$
+U_B = -(1-x) - c_C\,C - c_I\,I,
+\qquad
+U_P = \begin{cases} -|x-\tilde x| & \text{if } P \text{ accepts}\\ -|x_{sq}-\tilde x| - C & \text{if } P \text{ rejects}\end{cases}
+$$
+
+Ties are broken in favour of acceptance. 
+
+**Policy outcome.**
+The rate of exploitation changes only if the change is mutually beneficial.
+We call the set of policies that both players *strictly* prefer to $x_{sq}$ the *winset* of $x_{sq}$, denoted $W(x_{sq})$.
+Policy change is impossible when no such policy exists, that is, when the winset is empty:
+$$
+W(x_{sq}) = \emptyset
+$$
+
+We solve by backward induction (subgame perfect equilibrium, SPE).
+
+# Solving the rate of exploitation problem
+
+**Subgame Perfect Equilibrium.** SPE requires that players make choices that are optimal given all the information that they have AND anticipating that players with later decisions will also make optimal decisions given the information that those players have. 
+In our model: 
+
+- Player $P$ should accept a proposal $x$ only if it provides a (weakly) higher utility than the status quo.
+- Player $B$ should anticipate $P$'s optimal behaviour (as above) for every possible proposal $x$.
+- Player $B$ should then propose their most-preferred policy among those that $P$ is willing to accept or propose no policy.
+
+**Step 1: benchmark without coercion or consent ($C=I=0$).**
+$P$ accepts $x$ iff $x \le x_{sq}$. $B$ wants $x$ as high as possible, so it proposes $x^*=x_{sq}$.
+No proposal makes both players strictly better off: $W(x_{sq}) = \emptyset$.
+
+::: {#fig-benchmark}
+
+```{=latex}
+\pline{
+  \cand{0}{$x_P$}
+  \cand{0.5}{$x_{sq}$}
+  \cand{1}{$x_B$}
+  \shr{0}{0.5}{accepted by $P$}
+  \shr{0.5}{1}{preferred by $B$}
+}
+```
+
+Without coercion or consent, $B$ cannot propose a higher rate that $P$ accepts.
+
+:::
+
+> **Proposition 1 (gridlock).** Without coercion or consent, the rate of exploitation is frozen at $x_{sq}$.
+
+**Step 2: coercion only ($C>0, I=0$).** 
+Rejecting now costs $P$ an extra $C$, so $P$ accepts $x$ iff $x \le x_{sq} + C$.
+$B$ proposes $x^* = x_{sq} + C$. Each unit of coercion buys one unit of extraction.
+Reaching $x^*=1$ requires $C = 1 - x_{sq}$, at cost $c_C(1-x_{sq})$.
+
+::: {#fig-coercion}
+
+```{=latex}
+\pline{
+  \cand{0}{$x_P$}
+  \cand{0.5}{$x_{sq}$}
+  \cand{0.8}{$x_{sq}+C$}
+  \cand{1}{$x_B$}
+  \shr{0}{0.8}{accepted by $P$}
+}
+```
+
+Coercion pushes the acceptance frontier by exactly $C$.
+
+:::
+
+**Step 3: consent only ($C=0$, $I>0$).**
+$P$'s perceived ideal point becomes $\tilde{x} = x_P + I = I$.
+$P$ accepts any $x$ at least as close to $\tilde{x}$ as $x_{sq}$ is:
+$$
+x \in \big[\tilde{x} - |x_{sq}-\tilde{x}|,\; \tilde{x} + |x_{sq}-\tilde{x}|\big].
+$$
+
+*Case 1: $\tilde{x} \le x_{sq}$.* The accepted set is $[2\tilde{x}-x_{sq},\, x_{sq}]$, which lies entirely below the status quo. $B$ still proposes $x^*=x_{sq}$.
+
+::: {#fig-case1}
+
+```{=latex}
+\pline{
+  \cand{0}{$x_P$}
+  \cand[gray]{0.3}{$\tilde{x}$}
+  \cand{0.5}{$x_{sq}$}
+  \cand{1}{$x_B$}
+  \shr{0.1}{0.5}{accepted by $P$}
+}
+```
+
+Too little consent: workers do not yet find the current exploitation fair, and $B$ gains nothing.
+
+:::
+
+*Case 2: $\tilde{x} > x_{sq}$.* The accepted set is $[x_{sq},\, 2\tilde{x}-x_{sq}]$, and $W(x_{sq})$ is no longer empty. $B$ proposes $x^* = 2\tilde{x} - x_{sq}$.
+
+::: {#fig-case2}
+
+```{=latex}
+\pline{
+  \cand{0}{$x_P$}
+  \cand{0.5}{$x_{sq}$}
+  \cand[gray]{0.7}{$\tilde{x}$}
+  \cand{0.9}{$2\tilde{x}-x_{sq}$}
+  \cand{1}{$x_B$}
+  \shr{0.5}{0.9}{accepted by $P$}
+}
+```
+
+Enough consent: the status quo is mirrored around $\tilde{x}$, and $B$ proposes $2\tilde{x}-x_{sq}$.
+
+:::
+
+> **Proposition 2 (consent pays double).** Consent buys nothing until $\tilde{x}$ passes $x_{sq}$. After that, each unit of consent buys *two* units of extraction, while each unit of coercion buys only one.
+
+The exact factor of two comes from the assumption that utility falls symmetrically with distance on each side of the ideal point; other preferences would give another number.
+What survives any specification is the shape: consent is useless below a threshold, then cheaper than coercion.
+
+Reaching $x^*=1$ requires $2I - x_{sq} = 1$, that is $I = \frac{1+x_{sq}}{2}$, at cost $c_I\,\frac{1+x_{sq}}{2}$.
+
+**Step 4: $B$'s choice.**
+All payoffs and costs are linear, so $B$ either goes all the way to $x=1$ with one instrument or does nothing. Mixing never does strictly better, because the cheaper instrument can always replace the other at a constant rate.
+That leaves three candidates:
+
+| Strategy | $C^*$ | $I^*$ | $x^*$ | $U_B$ |
+|:--|:--|:--|:--|:--|
+| Status quo | $0$ | $0$ | $x_{sq}$ | $-(1-x_{sq})$ |
+| Coercion | $1-x_{sq}$ | $0$ | $1$ | $-c_C(1-x_{sq})$ |
+| Consent | $0$ | $\frac{1+x_{sq}}{2}$ | $1$ | $-c_I\,\frac{1+x_{sq}}{2}$ |
+
+: The three candidate equilibria {#tbl-spe}
+
+Let $k \equiv \frac{2(1-x_{sq})}{1+x_{sq}}$. Comparing the payoffs in @tbl-spe:
+
+> **Proposition 3 (SPE).**
+> (i) $B$ governs by **consent** iff $c_I < k\cdot\min\{1, c_C\}$;
+> (ii) otherwise by **coercion** iff $c_C<1$;
+> (iii) otherwise the **status quo** holds.
+> On the equilibrium path, $P$ accepts.
+
+::: {#fig-regimes fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=4.5cm, y=4.5cm, font=\small]
+  \fill[red!12]   (0,0) -- (1,0.667) -- (1,1.2) -- (0,1.2) -- cycle;
+  \fill[blue!12]  (0,0) -- (1,0.667) -- (2,0.667) -- (2,0) -- cycle;
+  \fill[black!8]  (1,0.667) -- (2,0.667) -- (2,1.2) -- (1,1.2) -- cycle;
+  \draw[thick] (0,0) -- (1,0.667) -- (2,0.667);
+  \draw[thick] (1,0.667) -- (1,1.2);
+  \draw[->] (0,0) -- (2.1,0) node[right] {$c_C$};
+  \draw[->] (0,0) -- (0,1.3) node[above] {$c_I$};
+  \draw (1,0.03) -- (1,-0.03) node[below] {$1$};
+  \draw (0.03,0.667) -- (-0.03,0.667) node[left] {$k = 2/3$};
+  \node at (0.5,0.95)   {coercion};
+  \node at (1.5,0.3)   {consent};
+  \node at (1.5,0.95)  {status quo};
+\end{tikzpicture}
+```
+
+Equilibrium regimes for $x_{sq}=0.5$, so $k=2/3$. 
+
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

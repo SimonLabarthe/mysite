@@ -9,16 +9,11 @@
 
     <meta name="description" content="Personal website of Simon Labarthe, political science student and research assistant with multiple skills in causal inference, quantitative methods and conflict modelisation.">
     <link rel="icon" type="image/svg+xml" href="media/meta_square.svg">
-    -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Latin+Modern+Math&display=swap" rel="stylesheet">
 </head>
-
-    <!--
-    <label class="debug-toggle">
-        <input type="checkbox" id="debugCheckbox">
-        Debug layout
-    </label>
-    -->
 
 <body>
     <!-- ============================================================
@@ -26,28 +21,30 @@
          ============================================================ -->
     <header>
         <div class="header-content" style="position: relative; z-index: 1; min-height: 200px;">
-            <a href="about.html"><img id="profilePic" src="media/my_face.jpeg" alt="Simon Labarthe"></a>
+            <a href="#about"><img id="profilePic" src="media/my_face.jpeg" alt="Simon Labarthe"></a>
             <h1>simon labarthe</h1>
             <div class="ticker">Personal website</div>
         </div>
     </header>
 
     <!-- ============================================================
-         NAVIGATION
+         NAVIGATION (one page: the links jump to its sections)
          ============================================================ -->
     <nav class="nav-grid">
-        <a href="index.html" class="active">home</a>
-        <a href="projects.html">projects</a>
-        <a href="about.html">about</a>
+        <a href="#top" class="active">home</a>
+        <a href="#projects">projects</a>
+        <a href="#about">about</a>
     </nav>
 
     <!-- ============================================================
          MAIN CONTENT
          ============================================================ -->
-    <main>
+    <main id="top">
+
+        <!-- overview: one small card per project, it jumps to the project below -->
         <div class="grid home-grid">
-          
-             <a href="projects.html#marx" class="card_link">
+
+            <a href="#marx" class="card_link">
               <div class="card project-card-sm" data-type="finished">
                   <h3>Material and Ideological Payoffs of Brainrot</h3>
                   <p>Analysis of the explosion of brainrot through marxisist lense and game theory.</p>
@@ -57,8 +54,8 @@
                   <span class="tag">Game Theory</span>
               </div>
             </a>
-          
-            <a href="projects.html#create.project" class="card_link">
+
+            <a href="#create.project" class="card_link">
               <div class="card project-card-sm" data-type="finished">
                   <h3>create.project</h3>
                   <p>Release of an R function that generates a complete project environment to a high standard.</p>
@@ -69,8 +66,8 @@
                   <span class="tag">Github</span>
               </div>
             </a>
-            
-            <a href="projects.html#someRpackages" class="card_link">
+
+            <a href="#someRpackages" class="card_link">
               <div class="card project-card-sm" data-type="ongoing">
                   <h3>someRpackages</h3>
                   <p>Release of some (hopefully) useful R functions for data analysis</p>
@@ -82,7 +79,7 @@
               </div>
             </a>
 
-            <a href="projects.html#fifa_predictor" class="card_link">
+            <a href="#fifa_predictor" class="card_link">
               <div class="card project-card-sm" data-type="ongoing">
                   <h3>FIFA 2026 PREDICTOR</h3>
                   <p>Elastic net on 10,000+ matches with 140+ predictors</p>
@@ -93,17 +90,17 @@
               </div>
             </a>
 
-            <a href="projects.html#ipvaw_brazil" class="card_link">
+            <a href="#ipvaw_brazil" class="card_link">
               <div class="card project-card-sm" data-type="finished">
                   <h3>IPVAW IN BRAZIL</h3>
-                  <p>Close election of female and / left wing mayors on Interpersonal Violence against Women in Brazil (2012-2020)</p>
+                  <p>Close election of female and / left wing mayors on Interpersonal Violence against Women in Brazil (2016-2025)</p>
                   <span class="tag active">CAUSAL INFERENCE</span>
                   <span class="tag">RDD</span>
                   <span class="tag">R</span>
               </div>
             </a>
-            
-            <a href="projects.html#mid_predictor" class="card_link">
+
+            <a href="#mid_predictor" class="card_link">
               <div class="card project-card-sm" data-type="finished">
                   <h3>PREDICTING MIDs</h3>
                   <p>Militarized Interstate Disputes predicted probabilities dataset</p>
@@ -112,8 +109,8 @@
                   <span class="tag">Github</span>
               </div>
             </a>
-            
-            <a href="projects.html#democratic_backslide" class="card_link">
+
+            <a href="#democratic_backslide" class="card_link">
               <div class="card project-card-sm" data-type="finished">
                   <h3>INEQUALITIES ON DEMOCRACY</h3>
                   <p>Scoping review of the main contributions linking economic inequalities and democratic backsliding.</p>
@@ -122,62 +119,107 @@
             </a>
         </div>
 
-        <div class="grid projects-grid">
+        <!-- ============================================================
+             PROJECTS: abstract (hover to read it all) and the paper.
+             each paper is the PDF rendered inside its project folder in media/
+             ============================================================ -->
+        <div class="grid projects-grid" id="projects">
 
-            <div class="project-entry">
-                <h2>create.project</h2>
-                <div class="project-meta"><span class="tag">2026.10.27</span></div>
-                <p class="project-excerpt">Setting up an R project properly takes time (especially if you need 8 coffees to get started, like I do): folders, git, pinned package versions, a license, and eventually a nice paper. Most people skip it and start from scratch for every new project.</p>
+            <!-- 7 MARXISM -->
+            <div class="card" id="marx">
+                <h2>The Material and Ideological Payoffs of Brainrot</h2>
+                <div class="project-meta">
+                    <span class="tag">2026.12.10</span>
+                    <span class="tag">ABSTRACT</span>
+                </div>
+                <div class="project-content">
+                    <p>Italian brainrot, the absurd AI-generated characters that took over social media in 2025, is often dismissed as worthless content. This essay asks why it has nonetheless become one of the most popular cultural phenomena of its time. Starting from Marx's analysis of the commodity, it first shows that brainrot's exchange-value is not as low as it seems: labour, often unpaid, hides at almost every step of its chain, from the training of GenAI models to creators, platforms, audiences and the merchandise of enclosed characters. It then argues that brainrot also carries a use-value for the bourgeoisie: it produces consent cheaply. Its content naturalises class, gender and racial hierarchies, its form crowds out political attention, and its producers are proletarians themselves. Those who own the models and the platforms could restrict it but choose to promote it.</p>
+                </div>
                 <div class="card-actions">
-                    <a class="cyber-btn small" href="projects.html#create.project">Abstract &gt;</a>
-                    <a id="view-btn-6" class="cyber-btn small" href="media/labarthe_2026_create_project.pdf" target="_BLANK">READ FULL ARTICLE</a>
+                    <a id="view-btn-7" class="cyber-btn small" href="media/labarthe_2026_marxism/5_docs/labarthe_2026_marxism.pdf" target="_BLANK">READ FULL ARTICLE</a>
+                    <span class="counter-label">Views: <strong id="view-counter-7">0</strong></span>
+                    <a id="download-btn-7" class="cyber-btn small" href="media/labarthe_2026_marxism/5_docs/labarthe_2026_marxism.pdf" target="_BLANK" download>DOWNLOAD PDF</a>
+                    <span class="counter-label">Downloads: <strong id="download-counter-7">0</strong></span>
+                </div>
+            </div>
+
+            <!-- 6 CREATE.PROJECT -->
+            <div class="card" id="create.project">
+                <h2>create.project</h2>
+                <div class="project-meta">
+                    <span class="tag">2026.10.27</span>
+                    <span class="tag">ABSTRACT</span>
+                </div>
+                <div class="project-content">
+                    <p>Setting up an R project properly takes time (especially if you need 8 coffees to get started, like I do): folders, git, pinned package versions, a license, and eventually a nice paper. Most people skip it and start from scratch for every new project. This project is motivated by laziness (an excellent quality): it pushes people to find smart solutions to automate this stupid process. Here is a cool baby: create.project does it in only one call. <code class="func">create_project()</code> builds either a research project (a numbered data pipeline with renv) or an R package (the standard layout, with tests), and makes the first git commit. <code class="func">create_paper()</code> writes a <code class="latex">LaTeX</code> paper skeleton, for research or for software, that compiles on day one. Every step skips what already exists, so re-running is safe. The package is about 300 lines of R on top of usethis, renv and gert, and is open source under the MIT license.</p>
+                </div>
+                <div class="card-actions">
+                    <a id="view-btn-6" class="cyber-btn small" href="media/labarthe_2026_create_project/paper/labarthe_2026_create_project.pdf" target="_BLANK">READ FULL ARTICLE</a>
                     <span class="counter-label">Views: <strong id="view-counter-6">0</strong></span>
-                    <a id="download-btn-6" class="cyber-btn small" href="media/labarthe_2026_create_project.pdf" target="_BLANK" download>DOWNLOAD PDF</a>
+                    <a id="download-btn-6" class="cyber-btn small" href="media/labarthe_2026_create_project/paper/labarthe_2026_create_project.pdf" target="_BLANK" download>DOWNLOAD PDF</a>
                     <span class="counter-label">Downloads: <strong id="download-counter-6">0</strong></span>
                 </div>
             </div>
 
-            <div class="project-entry">
-                <h2>myRpackages</h2>
-                <div class="project-meta"><span class="tag">2026.10.04</span></div>
-                <p class="project-excerpt">This article introduces myRpackages, a curated collection of R functions designed to enhance efficiency in data analysis, automated reporting, and AI-supported text classification. Researchers frequently face repetitive tasks in data preparation and output generation.</p>
+            <!-- 5 SOMERPACKAGES -->
+            <div class="card" id="someRpackages">
+                <h2>someRpackages</h2>
+                <div class="project-meta">
+                    <span class="tag">2026.10.11</span>
+                    <span class="tag">ABSTRACT</span>
+                </div>
+                <div class="project-content">
+                    <p>This article introduces someRpackages, a curated collection of R functions designed to enhance efficiency in data analysis, automated reporting, and AI-supported text classification. Researchers frequently face repetitive tasks in data preparation and output generation. The package addresses this by offering straightforward functions for creating publication-ready <code class="latex">LaTeX</code>/PDF tables and integrating with AI APIs for content coding. The core functions, <code class="func">create_descriptive_table()</code>, <code class="func">create_frequency_table_2vars()</code>, <code class="func">create_frequency_table_3vars()</code>, and <code class="func">categorise_api()</code>, are presented with practical examples obviously coming from starwars. By automating these common analytical workflows, someRpackages allows researchers to focus on substantive interpretation rather than technical implementation. The package is open-source and available on GitHub.</p>
+                </div>
                 <div class="card-actions">
-                    <a class="cyber-btn small" href="projects.html#myrpackages">Abstract &gt;</a>
-                    <a id="view-btn-5" class="cyber-btn small" href="media/labarthe_2026_myrpackages_draft.pdf" target="_BLANK">READ FULL ARTICLE</a>
+                    <a id="view-btn-5" class="cyber-btn small" href="media/labarthe_2026_somerpackages/paper/labarthe_2026_somerpackages.pdf" target="_BLANK">READ FULL ARTICLE</a>
                     <span class="counter-label">Views: <strong id="view-counter-5">0</strong></span>
-                    <a id="download-btn-5" class="cyber-btn small" href="media/labarthe_2026_myrpackages_draft.pdf" target="_BLANK" download>DOWNLOAD PDF</a>
+                    <a id="download-btn-5" class="cyber-btn small" href="media/labarthe_2026_somerpackages/paper/labarthe_2026_somerpackages.pdf" target="_BLANK" download>DOWNLOAD PDF</a>
                     <span class="counter-label">Downloads: <strong id="download-counter-5">0</strong></span>
                 </div>
             </div>
 
-            <div class="project-entry">
+            <!-- 4 FIFA PREDICTOR -->
+            <div class="card" id="fifa_predictor">
                 <h2>Predicting FIFA26 results</h2>
-                <div class="project-meta"><span class="tag">FORTHECOMING</span></div>
-                <p class="project-excerpt">This project develops and evaluates statistical learning models to predict home team goal counts in international football matches, with specific application to the 2026 FIFA World Cup.</p>
-                <div class="card-actions">
-                    <a class="cyber-btn small" href="projects.html#fifa_predictor">Abstract &gt;</a>
+                <div class="project-meta">
+                    <span class="tag">FORTHECOMING</span>
+                    <span class="tag">ABSTRACT</span>
+                </div>
+                <div class="project-content">
+                    <p>This project develops and evaluates statistical learning models to predict home team goal counts in international football matches, with specific application to the 2026 FIFA World Cup. Using a comprehensive dataset of over 50,000 international matches from 1990 to 2026, I integrate historical performance metrics, Elo ratings, geographical features, and country-level socioeconomic indicators.</p>
                 </div>
             </div>
 
-            <div class="project-entry">
-                <h2> Do left-wing or female representatives reduce violence against women? RDD evidence from Brazil </h2>
-                <div class="project-meta"><span class="tag">2026.06.15</span></div>
-                <p class="project-excerpt">A growing set of literature explores the effect of the election of female can didates on social outcomes without taking ideology into account. This essay aims to fulfill this gap by examining whether political affiliation contribute, alongside and cumulatively, to the reduction of Interpersonal Violence against Women (IPVAW).</p>
+            <!-- 3 ELECTIONS AND IPVAW -->
+            <div class="card" id="ipvaw_brazil">
+                <h2>Do left-wing or female representatives reduce violence against women? RDD evidence from Brazil</h2>
+                <div class="project-meta">
+                    <span class="tag">2026.06.15</span>
+                    <span class="tag">ABSTRACT</span>
+                </div>
+                <div class="project-content">
+                    <p>A growing set of literature explores the effect of the election of female candidates on social outcomes without taking ideology into account. This essay aims to fulfill this gap by examining whether political affiliation contribute—alongside, and cumulatively—to the reduction of Interpersonal Violence against Women (IPVAW). Combining data from the electionsBR package and DATASUS/SINAN on brazilian municipalities between 2016 and 2025, the article follow a sharp Regression Discontinuity Design (RDD) to explore whether barely winning elections have an impact on the IPVAW rate. The results reinforce Bochenkova et al. (2023) previous findings: gender matters more, while political orientation has limited effects.</p>
+                </div>
                 <div class="card-actions">
-                    <a class="cyber-btn small" href="projects.html#ipvaw_brazil">Abstract &gt;</a>
-                    <a id="view-btn-3" class="cyber-btn small" href="media/labarthe_2026_representation_and_violence_against_women_in_brazil.pdf" target="_BLANK">READ FULL ARTICLE</a>
+                    <a id="view-btn-3" class="cyber-btn small" href="media/labarthe_2026_representation_and_violence_against_women_in_brazil/5_docs/labarthe_2026_representation_and_violence_against_women_in_brazil.pdf" target="_BLANK">READ FULL ARTICLE</a>
                     <span class="counter-label">Views: <strong id="view-counter-3">0</strong></span>
-                    <a id="download-btn-3" class="cyber-btn small" href="media/labarthe_2026_representation_and_violence_against_women_in_brazil.pdf" target="_BLANK" download>DOWNLOAD PDF</a>
+                    <a id="download-btn-3" class="cyber-btn small" href="media/labarthe_2026_representation_and_violence_against_women_in_brazil/5_docs/labarthe_2026_representation_and_violence_against_women_in_brazil.pdf" target="_BLANK" download>DOWNLOAD PDF</a>
                     <span class="counter-label">Downloads: <strong id="download-counter-3">0</strong></span>
                 </div>
             </div>
 
-            <div class="project-entry">
-                <h2> Militarised Interstate Dispute Predicted Probabilities Dataset </h2>
-                <div class="project-meta"><span class="tag">2026.05.15</span></div>
-                <p class="project-excerpt">This paper introduces a novel public dataset providing ex ante predicted probabilities of Militarized Interstate Dispute (MID) onset at the dyadic and monadic levels for the period 1992–2012.</p>
+            <!-- 2 MID PREDICTOR DATASET -->
+            <div class="card" id="mid_predictor">
+                <h2>Militarised Interstate Dispute Predicted Probabilities Dataset</h2>
+                <div class="project-meta">
+                    <span class="tag">2026.05.15</span>
+                    <span class="tag">ABSTRACT</span>
+                </div>
+                <div class="project-content">
+                    <p>This paper introduces a novel public dataset providing ex ante predicted probabilities of Militarized Interstate Dispute (MID) onset at the dyadic and monadic levels for the period 1992–2012. While existing quantitative research on political violence typically relies on realized conflict outcomes as explanatory variables, theoretical frameworks emphasize the importance of anticipated conflict risk in shaping state behavior regarding arming, alliance formation, and concessions. To address this gap, I estimate four statistical learning classifiers (logistic regression, elastic net, random forest, and gradient boosting) using 91 predictors. The random forest model achieves the strongest discriminative performance on a held-out test set (AUC = 0.994, precision = 0.889), substantially outperforming parametric alternatives. The resulting dataset offers researchers a theoretically grounded measure of latent conflict propensity that can be incorporated into models of militarization, preventive war, nationalist sentiment, and related phenomena.</p>
+                </div>
                 <div class="card-actions">
-                    <a class="cyber-btn small" href="projects.html#mid_predictor">Abstract &gt;</a>
                     <a id="view-btn-2" class="cyber-btn small" href="media/labarthe_2026_mid_predicted_probabilities_database/labarthe_2026_mid_predicted_probabilities_database.pdf" target="_BLANK">READ FULL ARTICLE</a>
                     <span class="counter-label">Views: <strong id="view-counter-2">0</strong></span>
                     <a id="download-btn-2" class="cyber-btn small" href="media/labarthe_2026_mid_predicted_probabilities_database/labarthe_2026_mid_predicted_probabilities_database.pdf" target="_BLANK" download>DOWNLOAD PDF</a>
@@ -185,34 +227,40 @@
                 </div>
             </div>
 
-            <div class="project-entry">
+            <!-- 1 DEMOCRATIC BACKSLIDE SR -->
+            <div class="card" id="democratic_backslide">
                 <h2>Economic Inequality on Democratic Backsliding: a Scoping Review</h2>
-                <div class="project-meta"><span class="tag">2026.02.01</span></div>
-                <p class="project-excerpt">Rising economic inequality and democratic backsliding are two defining trends of the 21st century. While a growing body of research examines their relationship, it remains unclear how economic inequality is conceptualized, measured, and empirically linked to democratic backsliding across the literature.</p>
+                <div class="project-meta">
+                    <span class="tag">2026.02.01</span>
+                    <span class="tag">ABSTRACT</span>
+                </div>
+                <div class="project-content">
+                    <p>Background: Rising economic inequality and democratic backsliding are two defining trends of the 21st century. While a growing body of research examines their relationship, it remains unclear how economic inequality is conceptualized, measured, and empirically linked to democratic backsliding across the literature.</p>
+                    <p>Objectives: This study maps the existing empirical research on the relationship between economic inequality and democratic backsliding published before 2026. 3 research questions are asked : (1) what patterns exist between the publications related to economic inequalities and democratic backsliding; (2) how does the empirical literature conceptualize, measure, and analyze this relationship.</p>
+                    <p>Using a scoping review methodology, the paper identifies dominant theoretical frameworks, data sources, methodological approaches, and reported empirical patterns. Rather than adjudicating causal claims, the review clarifies where scholarly consensus exists, where findings diverge, and where significant research gaps remain.</p>
+                    <p>Methods: The Eligibility Criteria compelled empirical examination of economic, income, or wealth inequality as an explanatory variable of democratic backsliding, using quantitative, qualitative, or mixed-methods approaches. Additionally, the paper needs to be published in English in peer-reviewed journals between 2000 and 2025. The systematic Web of Science and Scopus research produced 552 articles among which I retained 24 journal articles for manual coding. I then used mixed-methods to detect patterns in literature through quantitative methods, before conducting an in-depth analysis.</p>
+                    <p>Results: The 24 selected articles were published between 2012 and 2025 with 50% published after 2022. Most of the articles were conducted in North America (37%), Asia (29%) and Europe (29%). A huge majority was based on an economics (42%) or political sciences (33%) point of view, favourising statistical approaches (92%). Whereas the operationalisation of economic inequalities and democratic backsliding was diverse and acknowledge a causal positive relation between the two, studies often adopted an occidental point of view potentially misleading.</p>
+                </div>
                 <div class="card-actions">
-                    <a class="cyber-btn small" href="projects.html#democratic_backslide">Abstract &gt;</a>
                     <a id="view-btn-1" class="cyber-btn small" href="media/labarthe_2026_economic_inequality_on_democracy/labarthe_2026_economic_inequality_on_democracy.pdf" target="_BLANK">READ FULL ARTICLE</a>
                     <span class="counter-label">Views: <strong id="view-counter-1">0</strong></span>
                     <a id="download-btn-1" class="cyber-btn small" href="media/labarthe_2026_economic_inequality_on_democracy/labarthe_2026_economic_inequality_on_democracy.pdf" target="_BLANK" download>DOWNLOAD PDF</a>
                     <span class="counter-label">Downloads: <strong id="download-counter-1">0</strong></span>
                 </div>
             </div>
-
         </div>
 
-
-
-<!----------------------------------------------
-ABOUT
------------------------------------------------>
-        <div class="about-grid">    
+        <!-- ============================================================
+             ABOUT
+             ============================================================ -->
+        <div class="about-grid" id="about">
             <div class="about-card">
                 <h2>WHO AM I? (Good question)</h2>
                 <div class="bio-grid">
                     <div class="bio-text">
                         <p>Happy political science student and Research Assistant at ETHZ. </p>
                         <p>Currently obssessed with political violence, game theory, and Machine Learning.</p>
-                        <p> You can access my incredible C.V. <a href="cv/labarthe_2026_cv.pdf"> just right here, perfect, you see i'm maximising the chances of you seeing it untill i'll get a job, right? right?</a></p>                
+                        <p> You can access my incredible C.V. <a href="cv/labarthe_2026_cv.pdf"> just right here, perfect, you see i'm maximising the chances of you seeing it untill i'll get a job, right? right?</a></p>
                     </div>
                 </div>
             </div>
@@ -221,7 +269,7 @@ ABOUT
                 <h2>REACH OUT</h2>
                 <div class="bio-text">
                     <p>I'm always down to talk politics, statistics, rap, or psychological advices :) </p>
-                    <p>Please take me in PhD pleaaaaaase</p> 
+                    <p>Please take me in PhD pleaaaaaase</p>
                     <div> <a href="mailto:simon.labarthe@outlook.com">e-mail</a></div>
                     <div> <a href="https://www.linkedin.com/in/simon-e-labarthe/" target="_BLANK">linkedin</a></div>
                     <div> <a href="https://github.com/SimonLabarthe" target="_BLANK">github</a></div>
@@ -229,7 +277,6 @@ ABOUT
                     <div> <a href="https://www.youtube.com/watch?v=Aq5WXmQQooo" target="_BLANK">other</a></div>
                 </div>
             </div>
-   
         </div>
     </main>
 
@@ -247,6 +294,6 @@ ABOUT
         <p>© 2026 By Simone</p>
     </footer>
 
+    <script src="js/main.js"></script>
 </body>
-<script src="js/main.js"></script>
 </html>

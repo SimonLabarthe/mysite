@@ -2,7 +2,6 @@
 title: 'Militarised Interstate Dispute Predicted Probabilities Dataset'
 author: 'Simon Labarthe'
 date: '2026-05-01'
-date-format: 'MMMM YYYY'
 abstract: |
   This paper introduces a novel public dataset providing ex ante predicted probabilities of Militarized Interstate Dispute (MID) onset at the dyadic and monadic levels for the period 1992--2012. While existing quantitative research on political violence typically relies on realized conflict outcomes as explanatory variables, theoretical frameworks emphasize the importance of anticipated conflict risk in shaping state behavior regarding arming, alliance formation, and concessions. To address this gap, I estimate four statistical learning classifiers (logistic regression, elastic net, random forest, and gradient boosting) using 91 predictors. The random forest model achieves the strongest discriminative performance on a held-out test set (AUC = 0.994, precision = 0.889), substantially outperforming parametric alternatives. The resulting dataset offers researchers a theoretically grounded measure of latent conflict propensity that can be incorporated into models of militarization, preventive war, nationalist sentiment, and related phenomena.
 
@@ -70,7 +69,7 @@ All models are evaluated on the held-out test set, allowing us to compare the pr
 
 ![Confusion matrices](figures/confusion_matrices){#fig-confusion width=100%}
 
-These results can be interpreted using four main metrics: (i) *accuracy* (share of correct classifications), (ii) *precision* (share of true MIDs among the predicted positives), (iii) *recall* (share of predicted MIDs among the true positives), and (iv) the *Area Under the ROC Curve* (which assesses discriminative power across all classification thresholds and is the criterion used to select optimal hyperparameters). All exact results are presented in @tbl-performance of the Appendix alongside F1 scores.
+These results can be interpreted using four main metrics: (i) *accuracy* (share of correct classifications), (ii) *precision* (share of true MIDs among the predicted positives), (iii) *recall* (share of predicted MIDs among the true positives), and (iv) the *Area Under the ROC Curve* (which assesses discriminative power across all classification thresholds and is the criterion used to select optimal hyperparameters). All exact results are presented in @tbl-performance (@sec-app-performance) alongside F1 scores.
 
 ![Model performance](figures/model_performance){#fig-performance width=65%}
 
@@ -110,6 +109,8 @@ dyad_data  <- read_rds(paste0(repo, "dyad_data.rds"))
 
 Two limitations merit mention. First, complete-case selection introduces modest bias towards richer and more democratic countries; researchers using these predictions in analyses of conflict in the developing world should exercise caution. Second, the test sample performance (recall $\approx 0.375$) implies meaningful irreducible uncertainty in predicting MIDs; the predicted probability should be treated as a noisy proxy for latent conflict propensity rather than a structural parameter. In this sense, a promising avenue for future research could be the inclusion of ideological parameters such as nationalism.
 
+**Acknowledgements.** The author thanks Zhang et al., who also ingeneously avoided the military service and still feel proud of their one-dimensional bodies. *Conflict of interest.* Author's leak of his best friends' group chat would lead to a diplomatic scandal.
+
 # References {.unnumbered}
 
 ::: {#refs}
@@ -117,7 +118,7 @@ Two limitations merit mention. First, complete-case selection introduces modest 
 
 # Appendix {.unnumbered}
 
-## Supporting materials {.unnumbered}
+# Model performance {#sec-app-performance}
 
 | Model         | Accuracy | Precision | Recall |    F1 |   AUC |
 |:--------------|---------:|----------:|-------:|------:|------:|
@@ -128,5 +129,3 @@ Two limitations merit mention. First, complete-case selection introduces modest 
 
 : Model performance comparison (held-out test set) {#tbl-performance}
 
-::: {#abbreviations}
-:::
