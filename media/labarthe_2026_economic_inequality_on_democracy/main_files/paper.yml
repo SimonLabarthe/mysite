@@ -1,0 +1,7 @@
+# read by create.paper::update_papers(): keeps this paper on the latest template
+# yours: auto_update (false = leave it alone), site_pdf (its name on the website)
+paper: labarthe_2026_economic_inequality_on_democracy.qmd
+auto_update: true
+site_pdf: labarthe_2026_economic_inequality_on_democracy.pdf
+template_version: 0.1.0
+template_hash: c690c80c94632a320f082f9ba4a18494

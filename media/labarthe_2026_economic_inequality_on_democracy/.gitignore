@@ -1,0 +1,9 @@
+/.quarto/
+**/*.quarto_ipynb
+# render by-products: the PDF goes to ../labarthe_2026_economic_inequality_on_democracy.pdf
+/*.pdf
+/*.tex
+/*.log
+/*.upa
+/*.upb
+/labarthe_2026_economic_inequality_on_democracy_files/
