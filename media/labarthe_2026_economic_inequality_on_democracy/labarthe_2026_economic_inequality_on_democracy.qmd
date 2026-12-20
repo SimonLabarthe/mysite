@@ -125,6 +125,8 @@ Table \ref{tab:extraction} presents the data extraction framework used in the sc
 
 Such a database will be useful for a preliminary quantitative analysis to catch some trends in the literature via a computing of frequency of characteristics. Also, it offers an intuitive way to gather the information.
 
+::: {.landscape margin="1.5cm"}
+
 ```{r}
 #| label: extraction
 #| results: asis
@@ -141,7 +143,7 @@ if (knitr::is_latex_output()) {
   head <- paste("\\textbf{Authors} & \\textbf{Year} & \\textbf{Region} & \\textbf{Keywords} & \\textbf{Motivation} &",
                 "\\textbf{Field} & \\textbf{Meth.\\textsuperscript{a}} & \\textbf{Period} & \\textbf{LOA\\textsuperscript{b}} &",
                 "\\textbf{N} & \\textbf{Inequality Var.} & \\textbf{Democracy Var.} & \\textbf{Main Findings} \\\\")
-  cat("\\newgeometry{left=1cm, right=1cm, top=2cm, bottom=2cm}\\begin{landscape}\\begin{footnotesize}\\singlespacing",
+  cat("\\begin{footnotesize}\\singlespacing",
       paste0("\\begin{longtable}{", spec, "}"), "\\caption{Data Extraction}\\label{tab:extraction} \\\\",
       "\\toprule", head, "\\midrule\\endfirsthead",
       "\\multicolumn{13}{c}{\\textit{(continued from previous page)}} \\\\", "\\toprule", head, "\\midrule\\endhead",
@@ -150,11 +152,13 @@ if (knitr::is_latex_output()) {
       "\\noindent\\textbf{Notes:}\\\\",
       "\\textsuperscript{a}Method: 1 = Quantitative, 0 = Qualitative, 0.5 = Mixed-method\\\\",
       "\\textsuperscript{b}LOA: Level of Analysis (0 = Subnational, 1 = National, 2 = Supranational)",
-      "\\end{footnotesize}\\end{landscape}\\restoregeometry", sep = "\n")
+      "\\end{footnotesize}", sep = "\n")
 } else {
   print(knitr::kable(ext[cols], caption = "Data Extraction"))
 }
 ```
+
+:::
 
 
 ## Characteristics of Sources of Evidence
