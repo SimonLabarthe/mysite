@@ -88,9 +88,10 @@ local function build_table()
   for _, k in ipairs(keys) do
     local long = abbr[k]:gsub("|", "\\|")
     -- PDF: \hypertarget, the anchor \hyperlink jumps to (a [..]{#id} span gives a \label
-    -- instead: the link then goes to page 1, and the \label pushes the cell one line down)
+    -- instead: the link then goes to page 1). \leavevmode: an anchor at the very start of a
+    -- table cell would otherwise sit on its own line, one line above the abbreviation
     local cell = (FORMAT:match("latex") or FORMAT:match("beamer"))
-      and string.format("`\\hypertarget{%s}{%s}`{=latex}", make_id(k), latex_escape(k))
+      and string.format("`\\leavevmode\\hypertarget{%s}{%s}`{=latex}", make_id(k), latex_escape(k))
       or string.format("[%s]{#%s}", k, make_id(k))
     table.insert(md, string.format("| %s | %s |", cell, long))
   end
