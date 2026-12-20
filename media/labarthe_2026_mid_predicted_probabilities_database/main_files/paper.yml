@@ -1,0 +1,6 @@
+# read by create.paper::update_papers(): keeps this paper on the latest template
+# yours: auto_update (false = leave it alone), site_pdf (its name on the website)
+paper: labarthe_2026_mid_predicted_probabilities_database.qmd
+auto_update: true
+template_version: 0.1.0
+template_hash: 4b89c49d2d410a504dcef4778534a286

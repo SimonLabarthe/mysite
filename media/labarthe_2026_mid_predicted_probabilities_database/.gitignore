@@ -1,0 +1,9 @@
+/.quarto/
+**/*.quarto_ipynb
+# render by-products (the PDF is kept: projects.html links to it)
+/*.tex
+/*.log
+/*.aux
+/*.upa
+/*.upb
+/labarthe_2026_mid_predicted_probabilities_database_files/
