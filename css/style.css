@@ -315,6 +315,24 @@ main {
     gap: var(--space-xs);
 }
 
+/* full abstract: hidden until the "Abstract >" button opens the entry (js/main.js) */
+.project-abstract {
+    display: none;
+}
+
+.project-entry.open .project-abstract {
+    display: block;
+}
+
+.project-entry.open .project-excerpt {
+    display: none;
+}
+
+/* the abstract button is a <button>: same text colour as the link buttons */
+.abstract-btn:not(:hover) {
+    color: var(--color-green-light);
+}
+
 /*--- about page grid (two columns) ---*/
 .about-grid {
     display: grid;

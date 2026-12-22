@@ -107,6 +107,15 @@ document.querySelectorAll('.expand-btn').forEach((btn) => {
 
 
 
+//---open/close the full abstract of a project---
+document.querySelectorAll('.abstract-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const isOpen = btn.closest('.project-entry').classList.toggle('open');
+        btn.textContent = isOpen ? 'Abstract <' : 'Abstract >';
+        btn.setAttribute('aria-expanded', isOpen);
+    });
+});
+
 //---dark mode toggle---
 const toggleBtn = document.getElementById('darkModeToggle');
 const toggleIcon = document.getElementById('toggleIcon');
