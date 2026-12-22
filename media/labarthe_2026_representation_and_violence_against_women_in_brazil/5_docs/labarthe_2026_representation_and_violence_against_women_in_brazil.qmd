@@ -327,6 +327,8 @@ The available evidence offers partial support for descriptive representation, re
 
 Future research should seek to identify which of the four causal channels matters most: the reallocation of municipal budgets toward social services and violence prevention programs; bureaucratic changes, such as the appointment of women to security positions and the creation of dedicated women's secretariats; norm change, whereby female leaders shift public perceptions of violence acceptability; or the signaling effect, whereby victims feel more empowered to report violence when led by female officials. Disentangling these mechanisms would require data on municipal spending, administrative appointments, and victim reporting behavior---a promising avenue for future work.
 
+**Acknowledgements.** The author thanks Zhang et al., who have successfully reduced the number of feminicides since their recent election. *Conflict of interest.* The author reached only 3\% in its last class representative election.
+
 # References {.unnumbered}
 
 ::: {#refs}
